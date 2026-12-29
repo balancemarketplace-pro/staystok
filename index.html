@@ -26,7 +26,7 @@ body.zm-locked > header,body.zm-locked > main,body.zm-locked > dialog{display:no
 <p id="zmLoginMessage" role="status" aria-live="polite">Проверяем подключение…</p>
 <button type="button" class="btn secondary" id="zmTelegramRetry" hidden>Войти через Telegram</button>
 <p class="smalltext">Доступ Аллы будет настроен отдельно. Не передавайте ей пароль администратора.</p>
-</section><header><div class="top"><div><div class="logo">Zentrum <span>Manager</span> <span style="font-size:12px;color:#9b95d7">●</span></div><div class="sub">Умный склад для ваших квартир</div></div><button class="btn secondary small" onclick="openModal('quick')">＋ Приход</button></div></header><main class="container"><div id="zmSession" class="zm-session" hidden><div><b id="zmAuthLabel">Администратор</b><div id="zmCloudStatus" class="smalltext" role="status" aria-live="polite">Подключение Smoobu…</div></div><div class="toolbar"><button class="btn light small" type="button" onclick="switchMode('admin');nav('bookings')">Бронирования Smoobu</button><button class="btn light small" type="button" id="zmRefresh">↻ Обновить</button><button class="btn light small" type="button" id="zmLogout">Выйти</button></div></div><nav id="tabs" class="tabs"><span class="tab active">Обзор</span><span class="tab">Остатки</span><span class="tab">Уборки</span><span class="tab">Сообщения</span></nav><div id="view"><section class="panel" style="margin-top:15px"><h2>🏠 Zentrum Manager — учёт квартир</h2><p>Ваши квартиры, остатки, уборки, сообщения сотрудницам, фото до и после уборки.</p><div class="notice"><strong>Для работы приложения откройте файл в Safari.</strong> Встроенный просмотр файлов ChatGPT на iPhone может показывать страницу, но не запускать её интерактивные функции. Нажмите ⋯ сверху → «Поделиться» / «Сохранить в Файлы», затем откройте HTML в браузере. Если этот экран остаётся виден, JavaScript не выполняется в выбранном просмотрщике.</div><p class="smalltext">Для входа и просмотра бронирований откройте опубликованное приложение в браузере. Остатки, отчёты и фотографии пока хранятся на текущем устройстве.</p></section></div></main><dialog id="modal"><div class="modalhead"><h2 id="modalTitle" style="margin:0"></h2><button class="x" onclick="document.getElementById('modal').close()">×</button></div><div id="modalBody" class="modalbody"></div></dialog><input type="file" id="importFile" accept=".json,.csv,text/csv,application/json" hidden><script>
+</section><header><div class="top"><div><div class="logo">Zentrum <span>Manager</span> <span style="font-size:12px;color:#9b95d7">●</span></div><div class="sub">Умный склад для ваших квартир</div></div><button class="btn secondary small" onclick="openModal('quick')">＋ Приход</button></div></header><main class="container"><div id="zmSession" class="zm-session" hidden><div><b id="zmAuthLabel">Администратор</b><div id="zmCloudStatus" class="smalltext" role="status" aria-live="polite">Подключение Smoobu…</div></div><div class="toolbar"><button class="btn light small" type="button" onclick="switchMode('admin');nav('bookings')">Бронирования Smoobu</button><button class="btn light small" type="button" id="zmRefresh">↻ Обновить</button><button class="btn light small" type="button" id="zmLayoutOpen">⚙ Порядок</button><button class="btn light small" type="button" id="zmLogout">Выйти</button></div></div><nav id="tabs" class="tabs"><span class="tab active">Обзор</span><span class="tab">Остатки</span><span class="tab">Уборки</span><span class="tab">Сообщения</span></nav><div id="view"><section class="panel" style="margin-top:15px"><h2>🏠 Zentrum Manager — учёт квартир</h2><p>Ваши квартиры, остатки, уборки, сообщения сотрудницам, фото до и после уборки.</p><div class="notice"><strong>Для работы приложения откройте файл в Safari.</strong> Встроенный просмотр файлов ChatGPT на iPhone может показывать страницу, но не запускать её интерактивные функции. Нажмите ⋯ сверху → «Поделиться» / «Сохранить в Файлы», затем откройте HTML в браузере. Если этот экран остаётся виден, JavaScript не выполняется в выбранном просмотрщике.</div><p class="smalltext">Для входа и просмотра бронирований откройте опубликованное приложение в браузере. Остатки, отчёты и фотографии пока хранятся на текущем устройстве.</p></section></div></main><dialog id="modal"><div class="modalhead"><h2 id="modalTitle" style="margin:0"></h2><button class="x" onclick="document.getElementById('modal').close()">×</button></div><div id="modalBody" class="modalbody"></div></dialog><input type="file" id="importFile" accept=".json,.csv,text/csv,application/json" hidden><script>
 const KEY='staystock_v1';const defaults=()=>({apartments:[{id:'a1',name:'3й Zentrum',address:'Zentrum — 3-й этаж',emoji:'🏡'},{id:'a2',name:'2й Zentrum Terrace',address:'Zentrum Terrace — 2-й этаж',emoji:'🏠'}],products:[{id:'p1',name:'Пододеяльники',emoji:'🛏️',unit:'шт',min:5},{id:'p2',name:'Зубные щётки',emoji:'🪥',unit:'шт',min:8},{id:'p3',name:'Кофе',emoji:'☕',unit:'капс.',min:12},{id:'p4',name:'Печенье',emoji:'🍪',unit:'уп.',min:4},{id:'p5',name:'Полотенца',emoji:'🧺',unit:'шт',min:8},{id:'p6',name:'Туалетная бумага',emoji:'🧻',unit:'рул.',min:6}],stock:{a1:{p1:15,p2:24,p3:36,p4:9,p5:16,p6:20},a2:{p1:9,p2:12,p3:18,p4:3,p5:10,p6:12}},rules:{a1:{p2:4,p3:4,p4:1,p6:2},a2:{p2:4,p3:4,p4:1,p6:2}},bookings:[],activity:[],settings:{}});
 let state;try{state=JSON.parse(localStorage.getItem(KEY))||defaults()}catch{state=defaults()}// Миграция имён существующих квартир без сброса остатков/истории.
 for(const a of state.apartments){
@@ -464,6 +464,7 @@ render();
     $('zmSession').hidden=true;$('zmLogin').hidden=false;
     $('zmPassword').value='';$('zmLoginMessage').textContent=message;
     if($('modal').open)$('modal').close();
+    if($('zmLayoutDialog')?.open)$('zmLayoutDialog').close();
     $('view').innerHTML='';$('tabs').innerHTML='';
     syncLoginUi();
   }
@@ -573,6 +574,231 @@ render();
     }catch{lock('Не удалось проверить сессию. Попробуйте войти снова.');}
   }
   void boot();
+})();
+</script>
+<style>
+.zm-dashboard-modules{display:flex;flex-direction:column;gap:14px}
+.zm-dashboard-modules>.panel{margin:0}
+.zm-cleaning-first{background:linear-gradient(130deg,#fff,#f4f2ff);border-color:#e0dcfa}
+.zm-cleaning-first .toolbar{margin:10px 0 0}
+.zm-cleaning-first .zm-cleaning-count{font-size:27px;font-weight:850;line-height:1}
+.zm-cleaning-first .zm-cleaning-main{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.zm-cleaning-first .zm-cleaning-icon{font-size:30px}
+#zmLayoutOpen[hidden]{display:none!important}
+#zmLayoutDialog{width:min(540px,calc(100% - 24px));max-height:88vh;max-height:88dvh;overflow:hidden}
+#zmLayoutDialog .zm-layout-shell{display:flex;flex-direction:column;max-height:88vh;max-height:88dvh}
+#zmLayoutDialog .modalhead{flex-shrink:0}
+#zmLayoutBody{overflow:auto;overscroll-behavior:contain;padding:16px 18px}
+#zmLayoutDialog .zm-layout-footer{flex-shrink:0;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;padding:13px 18px;border-top:1px solid var(--line);background:#fff}
+#zmLayoutDialog .zm-layout-footer .btn{min-height:44px}
+.zm-order-list{display:flex;flex-direction:column;gap:7px;margin:9px 0 21px}
+.zm-order-row{background:#fff;border:1px solid #e6e8f0;border-radius:12px;display:flex;align-items:center;gap:9px;min-height:52px;padding:4px 7px;color:var(--ink)}
+.zm-order-row.zm-dragging{border:2px solid var(--accent);background:var(--soft);box-shadow:0 5px 16px #5446dc22}
+.zm-order-handle{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;width:42px;height:42px;border-radius:9px;display:grid;place-items:center;flex-shrink:0;background:#f1f0fa;color:var(--accent);font-size:22px}
+.zm-order-handle:active{cursor:grabbing}
+.zm-order-label{flex:1;font-weight:650;min-width:0}
+.zm-order-arrow{width:37px;height:42px;flex-shrink:0;border-radius:9px;background:#f3f4f7;color:#333d50;font-size:20px}
+.zm-order-arrow:disabled{opacity:.3;cursor:default}
+.zm-manual-badge{display:inline-block;background:#fff3dc;color:#87520d;border-radius:8px;padding:5px 8px;font-size:12px;font-weight:700;margin:5px 0}
+#zmLayoutStatus{min-height:18px}
+@media(min-width:850px){.zm-dashboard-modules>.panel .aptgrid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}}
+</style>
+<dialog id="zmLayoutDialog" aria-labelledby="zmLayoutTitle">
+<div class="zm-layout-shell">
+  <div class="modalhead"><h2 id="zmLayoutTitle" style="margin:0">Настроить порядок</h2><button class="x" type="button" id="zmLayoutClose" aria-label="Закрыть">×</button></div>
+  <div id="zmLayoutBody">
+    <p class="smalltext" style="margin:0 0 15px">Перетащите за ручку ⠿ или нажмите стрелку, чтобы переместить раздел. Настройки сохраняются на этом устройстве.</p>
+    <h3>Верхнее меню</h3><div id="zmMenuOrder" class="zm-order-list" aria-label="Порядок разделов"></div>
+    <h3>Блоки на главной странице</h3><div id="zmHomeOrder" class="zm-order-list" aria-label="Порядок блоков"></div>
+    <div id="zmLayoutStatus" class="smalltext" role="status" aria-live="polite"></div>
+  </div>
+  <div class="zm-layout-footer"><button class="btn light" type="button" id="zmLayoutReset">По умолчанию</button><button class="btn" type="button" id="zmLayoutSave">Сохранить порядок</button></div>
+</div>
+</dialog>
+<script>
+/* Zentrum Manager — reorder presentation only; no reservations, stock or auth mutations. */
+(() => {
+  'use strict';
+  const STORAGE='zentrum_manager_layout_v1';
+  const menus=[
+    ['cleanings','🧹 Уборки'],['tomorrow','🗓 Завтра'],['bookings','📅 Заселения'],
+    ['dashboard','Обзор'],['stock','Остатки'],['warehouse3','📦 Склад / 3 этаж'],
+    ['rules','Нормы'],['instructions','📌 Сообщения'],['notifications','🔔 Напоминания'],
+    ['voice','🎙 Учёт'],['history','История']
+  ];
+  const homes=[
+    ['cleaning','🧹 Уборки'],['metrics','Показатели склада'],['apartments','Квартиры'],
+    ['refill','Нужно пополнить'],['quick','Быстрые действия']
+  ];
+  const defaultOrder={menu:menus.map(x=>x[0]),home:homes.map(x=>x[0])};
+  const get=id=>document.getElementById(id);
+  const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};
+  function normalize(value, defaults){
+    const out=[];
+    if(Array.isArray(value))for(const id of value){if(defaults.includes(id)&&!out.includes(id))out.push(id);}
+    for(const id of defaults)if(!out.includes(id))out.push(id);
+    return out;
+  }
+  function loadOrder(){
+    let saved={};try{saved=JSON.parse(localStorage.getItem(STORAGE)||'{}')||{};}catch{}
+    return {menu:normalize(saved.menu,defaultOrder.menu),home:normalize(saved.home,defaultOrder.home)};
+  }
+  let layout=loadOrder(), draft=null, drag=null;
+  function canCustomize(){return !document.body.classList.contains('zm-locked')&&!cleanerMode;}
+  function applyMenu(scroll=0){
+    if(!canCustomize())return;
+    const navNode=get('tabs'); if(!navNode)return;
+    const names=Object.fromEntries(menus);
+    navNode.replaceChildren();
+    for(const id of layout.menu){
+      const button=el('button','tab'+(id===page?' active':''),names[id]);button.type='button';
+      if(id===page)button.setAttribute('aria-current','page');
+      button.dataset.module=id;button.addEventListener('click',()=>nav(id));navNode.append(button);
+    }
+    navNode.scrollLeft=scroll;
+    const current=navNode.querySelector('[aria-current="page"]');
+    if(current){
+      const a=current.getBoundingClientRect(),r=navNode.getBoundingClientRect();
+      if(a.left<r.left)navNode.scrollLeft-=r.left-a.left+4;
+      else if(a.right>r.right)navNode.scrollLeft+=a.right-r.right+4;
+    }
+  }
+  function makeCleaningCard(){
+    const node=el('section','panel zm-cleaning-first');
+    const pending=(state.bookings||[]).filter(b=>!b.done&&stayAvailable(b)&&scopeApts().some(a=>a.id===b.a));
+    node.innerHTML='<div class="heading" style="margin-bottom:8px"><h2 style="margin:0">🧹 Уборки</h2><span class="chip">Ручной график</span></div>'
+      +'<div class="zm-cleaning-main"><span class="zm-cleaning-count">'+pending.length+'</span><div class="grow"><b>Ожидают уборки</b><div class="smalltext">По ручному журналу на этом устройстве</div></div></div>'
+      +'<div class="toolbar"><button type="button" class="btn" data-open-cleanings>Все уборки</button><button type="button" class="btn secondary" data-open-tomorrow>Завтра</button></div>'
+      +'<p class="smalltext" style="margin:10px 0 0">Бронирования Smoobu пока не создают задания автоматически.</p>';
+    node.querySelector('[data-open-cleanings]').addEventListener('click',()=>nav('cleanings'));
+    node.querySelector('[data-open-tomorrow]').addEventListener('click',()=>nav('tomorrow'));
+    return node;
+  }
+  function applyHome(){
+    if(!canCustomize()||page!=='dashboard')return;
+    const view=get('view');if(!view||get('zmDashboardModules'))return;
+    const top=[...view.children];
+    const grid=top.find(n=>n.classList.contains('grid'));
+    const two=top.find(n=>n.classList.contains('two'));
+    const quick=top.find(n=>n.classList.contains('panel')&&n.querySelector('h2')?.textContent.trim()==='Быстрые действия');
+    if(!grid||!two||!quick)return;
+    const apt=[...two.children].find(n=>n.querySelector('h2')?.textContent.trim()==='Квартиры');
+    const refill=[...two.children].find(n=>n.querySelector('h2')?.textContent.trim()==='Нужно пополнить');
+    if(!apt||!refill)return;
+    // Keep the original metric cards, but put cleaning first within the metrics grid.
+    const cleaningMetric=[...grid.children].find(n=>n.querySelector('.label')?.textContent.includes('Ожидают уборки'));
+    if(cleaningMetric)grid.prepend(cleaningMetric);
+    const modules={cleaning:makeCleaningCard(),metrics:grid,apartments:apt,refill,quick};
+    const stack=el('div','zm-dashboard-modules');stack.id='zmDashboardModules';
+    for(const id of layout.home){modules[id].dataset.homeModule=id;stack.append(modules[id]);}
+    two.remove();view.append(stack);
+  }
+  function moveDescriptions(){
+    const view=get('view');if(!view)return;
+    const grid=view.querySelector('.tomorrow-grid');
+    if(!grid)return;
+    const heading=view.querySelector('.heading');
+    const details=view.querySelector('.tomorrow-top');
+    const warning=view.querySelector('.warningbox');
+    if(details)grid.insertAdjacentElement('afterend',details);
+    if(warning)grid.insertAdjacentElement('afterend',warning);
+    if(heading&&warning&&!heading.querySelector('.zm-manual-badge')){
+      heading.append(el('span','zm-manual-badge','Ручной график · не подтверждает наличие брони'));
+    }
+  }
+  function syncView(scroll=0){
+    const open=get('zmLayoutOpen');if(open)open.hidden=!canCustomize();
+    if(document.body.classList.contains('zm-locked'))return;
+    moveDescriptions();
+    if(canCustomize()){applyMenu(scroll);applyHome();}
+  }
+  function groupConfig(group){return group==='menu'?{list:get('zmMenuOrder'),labels:Object.fromEntries(menus)}:{list:get('zmHomeOrder'),labels:Object.fromEntries(homes)};}
+  function commitRows(group){
+    const {list}=groupConfig(group);draft[group]=[...list.children].map(n=>n.dataset.orderKey);
+  }
+  function moveRow(group,id,offset){
+    const arr=draft[group],idx=arr.indexOf(id),to=idx+offset;
+    if(idx<0||to<0||to>=arr.length)return;
+    [arr[idx],arr[to]]=[arr[to],arr[idx]];
+    drawGroup(group);
+    const row=[...groupConfig(group).list.children].find(n=>n.dataset.orderKey===id);
+    const arrow=row?.querySelector(offset<0?'[data-move-up]':'[data-move-down]');
+    if(arrow&&!arrow.disabled)arrow.focus();
+  }
+  function endDrag(event,cancelled=false){
+    if(!drag||event.pointerId!==drag.pointer)return;
+    const d=drag;drag=null;
+    d.list.removeEventListener('pointermove',handleDrag);
+    d.list.removeEventListener('pointerup',finishDrag);
+    d.list.removeEventListener('pointercancel',cancelDrag);
+    d.list.removeEventListener('lostpointercapture',cancelDrag);
+    d.row.classList.remove('zm-dragging');
+    try{if(d.list.hasPointerCapture(d.pointer))d.list.releasePointerCapture(d.pointer);}catch{}
+    if(!cancelled&&draft)commitRows(d.group);
+    drawGroup(d.group);
+  }
+  function finishDrag(e){endDrag(e);}
+  function cancelDrag(e){endDrag(e,true);}
+  function handleDrag(e){
+    if(!drag||e.pointerId!==drag.pointer)return;
+    e.preventDefault();
+    const body=get('zmLayoutBody'),bounds=body.getBoundingClientRect();
+    if(e.clientY<bounds.top+35)body.scrollTop-=12;
+    if(e.clientY>bounds.bottom-35)body.scrollTop+=12;
+    const d=drag;
+    const others=[...d.list.children].filter(n=>n!==d.row);
+    const before=others.find(n=>{const r=n.getBoundingClientRect();return e.clientY<r.top+r.height/2;});
+    if(before){if(d.row.nextElementSibling!==before)d.list.insertBefore(d.row,before);}
+    else if(d.list.lastElementChild!==d.row)d.list.append(d.row);
+  }
+  function startDrag(e,group,row,handle,list){
+    if(drag||!draft||(e.pointerType==='mouse'&&e.button!==0))return;
+    e.preventDefault();
+    drag={group,row,handle,list,pointer:e.pointerId};
+    row.classList.add('zm-dragging');
+    try{list.setPointerCapture(e.pointerId);}catch{drag=null;row.classList.remove('zm-dragging');return;}
+    list.addEventListener('pointermove',handleDrag);
+    list.addEventListener('pointerup',finishDrag);
+    list.addEventListener('pointercancel',cancelDrag);
+    list.addEventListener('lostpointercapture',cancelDrag);
+  }
+  function drawGroup(group){
+    const {list,labels}=groupConfig(group);if(!draft||!list)return;
+    list.replaceChildren();
+    draft[group].forEach((id,index)=>{
+      const row=el('div','zm-order-row');row.dataset.orderKey=id;
+      const handle=el('button','zm-order-handle','⠿');handle.type='button';handle.setAttribute('aria-label','Перетащить '+labels[id]);
+      handle.addEventListener('pointerdown',e=>startDrag(e,group,row,handle,list));
+      const label=el('span','zm-order-label',labels[id]);
+      const up=el('button','zm-order-arrow','↑');up.type='button';up.dataset.moveUp='';up.disabled=index===0;up.setAttribute('aria-label','Выше: '+labels[id]);up.addEventListener('click',()=>moveRow(group,id,-1));
+      const down=el('button','zm-order-arrow','↓');down.type='button';down.dataset.moveDown='';down.disabled=index===draft[group].length-1;down.setAttribute('aria-label','Ниже: '+labels[id]);down.addEventListener('click',()=>moveRow(group,id,1));
+      row.append(handle,label,up,down);list.append(row);
+    });
+  }
+  function openSettings(){
+    if(!canCustomize())return;
+    draft={menu:[...layout.menu],home:[...layout.home]};drawGroup('menu');drawGroup('home');
+    get('zmLayoutStatus').textContent='';
+    if(!get('zmLayoutDialog').open)get('zmLayoutDialog').showModal();
+  }
+  get('zmLayoutOpen').addEventListener('click',openSettings);
+  get('zmLayoutClose').addEventListener('click',()=>get('zmLayoutDialog').close());
+  get('zmLayoutReset').addEventListener('click',()=>{
+    draft={menu:[...defaultOrder.menu],home:[...defaultOrder.home]};
+    drawGroup('menu');drawGroup('home');get('zmLayoutStatus').textContent='Порядок по умолчанию восстановлен. Нажмите «Сохранить порядок».';
+  });
+  get('zmLayoutSave').addEventListener('click',()=>{
+    if(!draft||!canCustomize())return;
+    const next={menu:normalize(draft.menu,defaultOrder.menu),home:normalize(draft.home,defaultOrder.home)};
+    try{localStorage.setItem(STORAGE,JSON.stringify(next));}catch{get('zmLayoutStatus').textContent='Не удалось сохранить порядок на устройстве. Проверьте доступ к хранилищу браузера.';return;}
+    layout=next;get('zmLayoutDialog').close();render();
+  });
+  get('zmLayoutDialog').addEventListener('close',()=>{if(drag)endDrag({pointerId:drag.pointer},true);draft=null;});
+  const oldRender=render;
+  render=function(){const scroll=get('tabs')?.scrollLeft||0;oldRender();syncView(scroll);};
+  const oldWarehouse=ss3Render;
+  ss3Render=function(){const scroll=get('tabs')?.scrollLeft||0;oldWarehouse();if(page==='warehouse3'&&canCustomize())applyMenu(scroll);};
+  syncView(get('tabs')?.scrollLeft||0);
 })();
 </script>
 </body></html>
