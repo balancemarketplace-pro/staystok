@@ -333,7 +333,7 @@ render();
   'use strict';
   const ZM_URL = 'https://pzavubhuzhcpfvwnwkmg.supabase.co';
   const ZM_PUBLIC_KEY = 'sb_publishable_gQAShcA7YGe2PxeMNQWHvg_PQkEbOgb';
-  const ZM_ADMIN_ID = '63867cc4-e481-4fac-a066-456ae9ab026e';
+  const ZM_ADMIN_IDS = new Set(['63867cc4-e481-4fac-a066-456ae9ab026e','d0f51346-0011-4fe7-808e-a1aeca3f39a5']);
   const apartmentNames = {1:'3й Zentrum',2:'2й Zentrum Terrace'};
   const confirmedBlocks = new Set([
     '1|2027-02-05|2027-02-06',
@@ -446,7 +446,7 @@ render();
         throw new Error('Сервер не вернул подтверждение входа.');
       }
       const {data,error}=await client.auth.verifyOtp({token_hash:result.token_hash,type:'email'});
-      if(error||data?.user?.id!==ZM_ADMIN_ID||!await verifiedUser()){
+      if(error||!ZM_ADMIN_IDS.has(data?.user?.id)||!await verifiedUser(data.user.id)){
         await client.auth.signOut({scope:'local'}).catch(()=>{});
         throw new Error('Не удалось создать подтверждённый сеанс. Откройте приложение снова.');
       }
@@ -477,10 +477,10 @@ render();
     void loadBookings();
     timer=setInterval(()=>{if(!document.hidden)void loadBookings()},60000);
   }
-  async function verifiedUser(){
+  async function verifiedUser(expectedId){
     const {data,error}=await client.auth.getUser();
     if(error||!data?.user)return false;
-    return data.user.id===ZM_ADMIN_ID;
+    return ZM_ADMIN_IDS.has(data.user.id)&&(!expectedId||data.user.id===expectedId);
   }
   async function loadBookings(){
     if(!loggedIn||loading)return;
@@ -530,7 +530,7 @@ render();
       try{
         const {data,error}=await client.auth.signInWithPassword({email:$('zmEmail').value.trim(),password:$('zmPassword').value});
         if(error){lock('Не удалось войти. Проверьте электронную почту и пароль.');return;}
-        if(data.user?.id!==ZM_ADMIN_ID||!await verifiedUser()){
+        if(!ZM_ADMIN_IDS.has(data?.user?.id)||!await verifiedUser(data.user.id)){
           await client.auth.signOut({scope:'local'});lock('У этой учётной записи нет доступа администратора.');return;
         }
         if(telegramMode){
