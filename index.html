@@ -368,22 +368,28 @@ render();
     const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v??''));
     return m ? m[3]+'.'+m[2]+'.'+m[1] : '—';
   }
+  function isCancelled(row){
+    return /^(cancelled|canceled|cancellation|cancel|отменено)$/i.test(String(row.status??'').trim());
+  }
   function statusOf(row){
-    if(confirmedBlocks.has([row.apartment_id,row.arrival,row.departure].join('|'))) return {text:'Ручная блокировка',cls:'zm-warn'};
     const status=String(row.status??'').trim();
-    if(/^(cancelled|canceled|cancel|отменено)$/i.test(status)) return {text:'Отменено',cls:'zm-warn'};
+    if(isCancelled(row)) return {text:'Отменено',cls:'zm-warn'};
+    if(/^(blocked|block)$/i.test(status)||confirmedBlocks.has([row.apartment_id,row.arrival,row.departure].join('|'))) return {text:'Ручная блокировка',cls:'zm-warn'};
     return {text:status||'Не указан',cls:''};
   }
+  // Keep cancelled rows in the cloud feed for existing tasks and audit history,
+  // but hide them from the working reservations table.
+  function activeCloudRecords(){return records.filter(r=>!isCancelled(r));}
   function updateCloudStatus(){
     const node=$('zmCloudStatus'); if(!node)return;
     const label=lastLoaded?lastLoaded.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}):'';
-    node.textContent=loading?'Обновляем бронирования…':problem?'Не удалось обновить бронирования'+(label?' · последние данные '+label:''):lastLoaded?'Бронирования Smoobu: '+records.length+' · получено '+label:'Бронирования ещё не загружены';
+    node.textContent=loading?'Обновляем бронирования…':problem?'Не удалось обновить бронирования'+(label?' · последние данные '+label:''):lastLoaded?'Бронирования Smoobu: '+activeCloudRecords().length+' · получено '+label:'Бронирования ещё не загружены';
     node.className='smalltext'+(!loading&&problem?' negative':!loading&&lastLoaded?' zm-ok':'');
     $('zmRefresh').disabled=loading||!loggedIn;
   }
   function paintCloud(){
     const panel=$('zmCloudPanel'); if(!panel||!loggedIn)return;
-    const rows=records.map(r=>{
+    const rows=activeCloudRecords().map(r=>{
       const st=statusOf(r);
       return '<tr><td><b>'+esc(apartmentNames[r.apartment_id]||'—')+'</b><div class="meta">Smoobu #'+esc(r.smoobu_id)+'</div></td><td>'+formatDate(r.arrival)+'</td><td>'+formatDate(r.departure)+'</td><td>'+esc(r.guests??'—')+'</td><td><span class="chip '+st.cls+'">'+esc(st.text)+'</span></td><td><button class="btn light small" type="button" data-smoobu-time="'+esc(r.smoobu_id)+'">🕒 Время</button></td></tr>';
     }).join('');
@@ -391,7 +397,7 @@ render();
       +'<div class="zm-cloud-note">Данные Smoobu для двух квартир. Предложения уборок появляются в графике; подтверждение создаёт задание на этом устройстве. Блокировки и неоднозначные записи проверяйте перед подтверждением.</div>'
       +(problem?'<div class="notice" role="alert">'+esc(problem)+(lastLoaded?' Показан последний успешный результат.':'')+'</div>':'')
       +'<div class="tablewrap"><table class="zm-cloud-table"><thead><tr><th>Квартира</th><th>Заезд</th><th>Выезд</th><th>Гостей</th><th>Статус</th><th>Время</th></tr></thead><tbody>'
-      +(rows||'<tr><td colspan="6" class="empty">'+(loading?'Загружаем…':problem?'Нет доступных данных':lastLoaded?'Нет записей в базе':'Ожидание подключения')+'</td></tr>')+'</tbody></table></div>'
+      +(rows||'<tr><td colspan="6" class="empty">'+(loading?'Загружаем…':problem?'Нет доступных данных':lastLoaded?'Нет активных бронирований':'Ожидание подключения')+'</td></tr>')+'</tbody></table></div>'
       +(lastLoaded?'<div class="smalltext" style="margin-top:9px">Последняя загрузка из базы: '+esc(lastLoaded.toLocaleString('ru-RU'))+'</div>':'');
   }
   render=function(){
