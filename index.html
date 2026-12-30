@@ -1115,10 +1115,54 @@ new MutationObserver(purgeThumbs).observe($('view'),{childList:true,subtree:true
 /* Full export. Keep the two original ledgers separate; no auth token or secrets included. */
 function allMedia(){return mediaDB().then(db=>new Promise((ok,no)=>{const r=db.transaction('files','readonly').objectStore('files').getAll();r.onsuccess=()=>{db.close();ok(r.result);};r.onerror=()=>{db.close();no(r.error);};}));}
 function dataURL(blob){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=()=>no(r.error);r.readAsDataURL(blob);});}
+/* A Telegram webview may open blob URLs externally instead of saving them.
+   Offer a private, local text-copy alternative with an explicit save confirmation. */
+function clearBackupExport(){
+  const root=$('zmBackupExportPanel');
+  if(root){const area=root.querySelector('textarea');if(area)area.value='';root.replaceChildren();root.remove();}
+}
+window.zmBackupExport=function(status,filename,content,fingerprint=null){
+  if(!admin()||!status?.isConnected)return;
+  clearBackupExport();
+  const panel=document.createElement('div');panel.id='zmBackupExportPanel';panel.className='stack';
+  panel.style.cssText='border:1px solid var(--line);border-radius:12px;padding:12px;background:#f8f7ff;min-width:0';
+  const make=(tag,txt)=>{const el=document.createElement(tag);if(txt)el.textContent=txt;return el;};
+  const addButton=(label,fn,cls='btn secondary')=>{const b=make('button',label);b.type='button';b.className=cls;b.style.width='100%';b.addEventListener('click',fn);panel.append(b);return b;};
+  panel.append(make('b','Резервная копия готова: '+filename));
+  const instructions=make('p','На Mac: скопируйте текст, откройте TextEdit, создайте документ, выберите «Формат → Преобразовать в простой текст», вставьте и сохраните файл. Не отправляйте текст в Telegram или другим людям.');
+  instructions.className='smalltext';instructions.style.margin='0';panel.append(instructions);
+  const copyStatus=make('p','');copyStatus.className='smalltext';copyStatus.setAttribute('role','status');copyStatus.style.margin='0';
+  const area=make('textarea');area.value=content;area.readOnly=true;area.rows=4;area.wrap='off';area.setAttribute('aria-label','Текст резервной копии');area.style.cssText='font-size:13px;min-height:110px;max-height:170px;resize:vertical;white-space:pre';
+  const select=()=>{area.focus();area.select();try{area.setSelectionRange(0,area.value.length);}catch{}};
+  addButton('📋 Копировать резервную копию',async()=>{
+    if(!admin()||!panel.isConnected)return;
+    select();
+    let copied=false;
+    try{copied=!!document.execCommand('copy');}catch{}
+    if(!copied){try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(content);copied=true;}}catch{}}
+    if(!panel.isConnected||!admin())return;
+    if(copied){copyStatus.textContent='Скопировано. Вставьте в TextEdit и сохраните файл на Mac.';}
+    else{select();copyStatus.textContent='Текст выделен. Нажмите ⌘C (на Mac) или выберите «Копировать», затем сохраните его в текстовый файл.';}
+  },'btn');
+  panel.append(area,copyStatus);
+  if(!window.Telegram?.WebApp?.initData){
+    addButton('⬇ Скачать файл в обычном браузере',()=>{if(admin()&&panel.isConnected){download(filename,content,'application/json');copyStatus.textContent='Проверьте, появился ли файл в загрузках.';}});
+  }
+  if(fingerprint)addButton('✓ Файл резервной копии сохранён',()=>{
+    if(!admin()||!panel.isConnected)return;
+    if(!confirm('Вы действительно сохранили полный текст резервной копии в отдельный файл на устройстве?'))return;
+    window.zmBackupFingerprint=fingerprint;clearBackupExport();status.textContent='Сохранение резервной копии подтверждено. Теперь можно подключить общую базу.';
+  });
+  status.after(panel);
+  status.textContent='Сохраните резервную копию способом ниже. Не импортируйте её через старый CSV/JSON-импорт.';
+};
+$('modal').addEventListener('close',clearBackupExport);
 window.zmFullBackup=async function(){
   if(!admin())return;
   const status=$('zmBackupStatus'),btn=$('zmBackupButton');if(btn?.disabled)return;
   if(btn)btn.disabled=true;
+  clearBackupExport();
+  window.zmBackupFingerprint=null;
   try{
     const snapshot=JSON.parse(JSON.stringify({apartments:state,warehouse:ss3,layout:JSON.parse(localStorage.getItem('zentrum_manager_layout_v1')||'{}')}));
     const media=await allMedia(),files=[];
@@ -1127,9 +1171,8 @@ window.zmFullBackup=async function(){
     const bundle={format:'zentrum-manager-backup-v1',createdAt:new Date().toISOString(),data:snapshot,media:files};
     const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify({state:snapshot.apartments,warehouse:snapshot.warehouse})));
     const fingerprint=Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
-    download('Zentrum-Manager-Backup-'+dateBerlin(0)+'.json',JSON.stringify(bundle),'application/json');
-    window.zmBackupFingerprint=fingerprint;
-    if(status)status.textContent='Резервная копия подготовлена. Проверьте, что файл появился в загрузках. Не импортируйте её через старый CSV/JSON-импорт.';
+    if(!status?.isConnected||!admin())return;
+    window.zmBackupExport(status,'Zentrum-Manager-Backup-'+dateBerlin(0)+'.json',JSON.stringify(bundle),fingerprint);
   }catch(err){if(status)status.textContent='Полная копия не создана: '+(err.message||'не удалось прочитать данные')+'. Скачайте отдельные копии обоих складов и сообщите администратору.';}
   finally{if(btn)btn.disabled=false;}
 };
@@ -1339,7 +1382,7 @@ async function digest(str){const bytes=await crypto.subtle.digest('SHA-256',new 
 const hash=x=>digest(canonical(x));
 function setNote(message,isConflict=false){note=message;conflict=isConflict;const button=$('zmCloudSyncOpen');if(button){button.textContent=conflict?'⚠ Общая база':meta?'☁ Общая база':'☁ Общая база';button.title=note;}const text=$('zmSharedStatus');if(text)text.textContent=note;const indicator=$('zmSharedIndicator');if(indicator){indicator.textContent=meta?note:'Локальные данные';indicator.style.color=conflict?'#ad2934':meta&&note.startsWith('✓')?'#208767':'#666f82';}}
 function storeMeta(v,h){const m={enabled:true,version:v,hash:h};localStorage.setItem(META,JSON.stringify(m));meta=m;}
-function saveRemoteSnapshot(p,name){download(name,JSON.stringify(p,null,2),'application/json');}
+function saveRemoteSnapshot(p,name){window.zmBackupExport($('zmBackupStatus'),name,JSON.stringify(p,null,2));}
 function compatibleVersion(v){return Number.isSafeInteger(v)&&v>=0;}
 async function getShared(known=-1){const data=await window.zmSharedRpc('get',{p_known_version:known});if(!data||!compatibleVersion(data.version))throw Error('Сервер вернул непонятную версию.');return data;}
 async function putShared(version,p){const data=await window.zmSharedRpc('put',{p_expected_version:version,p_payload:validate(p)});if(data?.conflict)return null;if(!data?.ok||!compatibleVersion(data.version)||data.version!==version+1)throw Error('Сервер не подтвердил сохранение.');return data.version;}
@@ -1378,8 +1421,8 @@ async function autoSync(){
 }
 async function requireCurrentBackup(){
  const p=capture(),fp=await digest(JSON.stringify({state:p.state,warehouse:p.warehouse}));
- if(window.zmBackupFingerprint!==fp){alert('Сначала скачайте полную резервную копию текущих данных этой кнопкой.');return false;}
- return confirm('Файл резервной копии скачан и находится в загрузках?');
+ if(window.zmBackupFingerprint!==fp){alert('Сначала сохраните полную резервную копию текущих данных и нажмите «Файл резервной копии сохранён».');return false;}
+ return confirm('Файл полной резервной копии сохранён на вашем устройстве?');
 }
 function modalOpen(){return $('modal').open&&Boolean($('zmSharedStatus'));}
 function modalContent(){
