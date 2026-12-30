@@ -26,7 +26,7 @@ body.zm-locked > header,body.zm-locked > main,body.zm-locked > dialog{display:no
 <p id="zmLoginMessage" role="status" aria-live="polite">Проверяем подключение…</p>
 <button type="button" class="btn secondary" id="zmTelegramRetry" hidden>Войти через Telegram</button>
 <p class="smalltext">Доступ Аллы будет настроен отдельно. Не передавайте ей пароль администратора.</p>
-</section><header><div class="top"><div><div class="logo">Zentrum <span>Manager</span> <span style="font-size:12px;color:#9b95d7">●</span></div><div class="sub">Умный склад для ваших квартир</div></div><button class="btn secondary small" onclick="openModal('quick')">＋ Приход</button></div></header><main class="container"><div id="zmSession" class="zm-session" hidden><div><b id="zmAuthLabel">Администратор</b><div id="zmCloudStatus" class="smalltext" role="status" aria-live="polite">Подключение Smoobu…</div></div><div class="toolbar"><button class="btn light small" type="button" onclick="switchMode('admin');nav('bookings')">Бронирования Smoobu</button><button class="btn light small" type="button" id="zmRefresh">↻ Обновить</button><button class="btn light small" type="button" id="zmLayoutOpen">⚙ Порядок</button><button class="btn light small" type="button" id="zmLogout">Выйти</button></div></div><nav id="tabs" class="tabs"><span class="tab active">Обзор</span><span class="tab">Остатки</span><span class="tab">Уборки</span><span class="tab">Сообщения</span></nav><div id="view"><section class="panel" style="margin-top:15px"><h2>🏠 Zentrum Manager — учёт квартир</h2><p>Ваши квартиры, остатки, уборки, сообщения сотрудницам, фото до и после уборки.</p><div class="notice"><strong>Для работы приложения откройте файл в Safari.</strong> Встроенный просмотр файлов ChatGPT на iPhone может показывать страницу, но не запускать её интерактивные функции. Нажмите ⋯ сверху → «Поделиться» / «Сохранить в Файлы», затем откройте HTML в браузере. Если этот экран остаётся виден, JavaScript не выполняется в выбранном просмотрщике.</div><p class="smalltext">Для входа и просмотра бронирований откройте опубликованное приложение в браузере. Остатки, отчёты и фотографии пока хранятся на текущем устройстве.</p></section></div></main><dialog id="modal"><div class="modalhead"><h2 id="modalTitle" style="margin:0"></h2><button class="x" onclick="document.getElementById('modal').close()">×</button></div><div id="modalBody" class="modalbody"></div></dialog><input type="file" id="importFile" accept=".json,.csv,text/csv,application/json" hidden><script>
+</section><header><div class="top"><div><div class="logo">Zentrum <span>Manager</span> <span style="font-size:12px;color:#9b95d7">●</span></div><div class="sub">Умный склад для ваших квартир</div></div><button class="btn secondary small" onclick="openModal('quick')">＋ Приход</button></div></header><main class="container"><div id="zmSession" class="zm-session" hidden><div><b id="zmAuthLabel">Администратор</b><div id="zmCloudStatus" class="smalltext" role="status" aria-live="polite">Подключение Smoobu…</div></div><div class="toolbar"><button class="btn light small" type="button" onclick="switchMode('admin');nav('bookings')">Бронирования Smoobu</button><button class="btn light small" type="button" id="zmRefresh">↻ Обновить</button><button class="btn light small" type="button" id="zmLayoutOpen">⚙ Порядок</button><button class="btn secondary small" type="button" id="zmCloudSyncOpen">☁ Общая база</button><span class="smalltext" id="zmSharedIndicator" role="status">Локальные данные</span><button class="btn secondary small" type="button" id="zmDirectLayout">⠿ Переставить блоки</button><button class="btn light small" type="button" id="zmLogout">Выйти</button></div></div><nav id="tabs" class="tabs"><span class="tab active">Обзор</span><span class="tab">Остатки</span><span class="tab">Уборки</span><span class="tab">Сообщения</span></nav><div id="view"><section class="panel" style="margin-top:15px"><h2>🏠 Zentrum Manager — учёт квартир</h2><p>Ваши квартиры, остатки, уборки, сообщения сотрудницам, фото до и после уборки.</p><div class="notice"><strong>Для работы приложения откройте файл в Safari.</strong> Встроенный просмотр файлов ChatGPT на iPhone может показывать страницу, но не запускать её интерактивные функции. Нажмите ⋯ сверху → «Поделиться» / «Сохранить в Файлы», затем откройте HTML в браузере. Если этот экран остаётся виден, JavaScript не выполняется в выбранном просмотрщике.</div><p class="smalltext">Для входа и просмотра бронирований откройте опубликованное приложение в браузере. Остатки, отчёты и фотографии пока хранятся на текущем устройстве.</p></section></div></main><dialog id="modal"><div class="modalhead"><h2 id="modalTitle" style="margin:0"></h2><button class="x" onclick="document.getElementById('modal').close()">×</button></div><div id="modalBody" class="modalbody"></div></dialog><input type="file" id="importFile" accept=".json,.csv,text/csv,application/json" hidden><script>
 const KEY='staystock_v1';const defaults=()=>({apartments:[{id:'a1',name:'3й Zentrum',address:'Zentrum — 3-й этаж',emoji:'🏡'},{id:'a2',name:'2й Zentrum Terrace',address:'Zentrum Terrace — 2-й этаж',emoji:'🏠'}],products:[{id:'p1',name:'Пододеяльники',emoji:'🛏️',unit:'шт',min:5},{id:'p2',name:'Зубные щётки',emoji:'🪥',unit:'шт',min:8},{id:'p3',name:'Кофе',emoji:'☕',unit:'капс.',min:12},{id:'p4',name:'Печенье',emoji:'🍪',unit:'уп.',min:4},{id:'p5',name:'Полотенца',emoji:'🧺',unit:'шт',min:8},{id:'p6',name:'Туалетная бумага',emoji:'🧻',unit:'рул.',min:6}],stock:{a1:{p1:15,p2:24,p3:36,p4:9,p5:16,p6:20},a2:{p1:9,p2:12,p3:18,p4:3,p5:10,p6:12}},rules:{a1:{p2:4,p3:4,p4:1,p6:2},a2:{p2:4,p3:4,p4:1,p6:2}},bookings:[],activity:[],settings:{}});
 let state;try{state=JSON.parse(localStorage.getItem(KEY))||defaults()}catch{state=defaults()}// Миграция имён существующих квартир без сброса остатков/истории.
 for(const a of state.apartments){
@@ -34,9 +34,9 @@ for(const a of state.apartments){
  if(a.id==='a2'){a.name='2й Zentrum Terrace';a.address='Zentrum Terrace — 2-й этаж'}
 }
 try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}
-let page='dashboard',selected='all';const uid=()=>('id'+Date.now()+Math.random().toString(36).slice(2,6));const today=()=>new Date().toISOString().slice(0,10);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}function ap(id){return state.apartments.find(a=>a.id===id)}function pr(id){return state.products.find(p=>p.id===id)}function qty(a,p){return Number(state.stock[a]?.[p]||0)}function scopeApts(){return selected==='all'?state.apartments:state.apartments.filter(a=>a.id===selected)}function stockTotal(p){return scopeApts().reduce((s,a)=>s+qty(a.id,p),0)}function log(kind,a,p,delta,note){state.activity.unshift({id:uid(),date:new Date().toISOString(),kind,a,p,delta,note});state.activity=state.activity.slice(0,300)}function change(a,p,d,kind,note){state.stock[a]??={};state.stock[a][p]=Math.max(0,qty(a,p)+d);log(kind,a,p,d,note)}function lowItems(){return scopeApts().flatMap(a=>state.products.filter(p=>qty(a.id,p)<Number(p.min||0)).map(p=>({a,p,q:qty(a.id,p)})))}function openModal(type,id){const d=document.getElementById('modal'),b=document.getElementById('modalBody'),t=document.getElementById('modalTitle');let html='',title='';if(type==='quick'){title='Добавить или скорректировать';html=`<form onsubmit="submitQuick(event)"><div class="field"><label>Квартира</label><select name="apt" required>${state.apartments.map(a=>`<option value="${a.id}" ${selected===a.id?'selected':''}>${esc(a.name)}</option>`).join('')}</select></div><div class="field"><label>Предмет</label><select name="product" required>${state.products.map(p=>`<option value="${p.id}">${p.emoji} ${esc(p.name)}</option>`).join('')}</select></div><div class="cols"><div class="field"><label>Операция</label><select name="mode"><option value="add">Пополнить (+)</option><option value="take">Списать (−)</option><option value="set">Установить точный остаток</option></select></div><div class="field"><label>Количество</label><input type="number" min="0" step="1" value="1" name="n" required></div></div><button class="btn" style="width:100%">Сохранить</button></form>`}if(type==='product'){title='Новый предмет';html=`<form onsubmit="addProduct(event)"><div class="field"><label>Название</label><input name="name" required placeholder="Например, шампунь"></div><div class="cols"><div class="field"><label>Значок (emoji)</label><input name="emoji" value="📦"></div><div class="field"><label>Единица</label><input name="unit" value="шт"></div></div><div class="field"><label>Минимальный остаток на квартиру</label><input type="number" name="min" min="0" value="5"></div><button class="btn" style="width:100%">Добавить</button></form>`}if(type==='apartment'){title='Новая квартира';html=`<form onsubmit="addApt(event)"><div class="field"><label>Название</label><input name="name" required placeholder="Например, Апартаменты 3"></div><div class="field"><label>Район / адрес (необязательно)</label><input name="address"></div><button class="btn" style="width:100%">Добавить квартиру</button></form>`}if(type==='clean'){let a=ap(id||selected)||state.apartments[0];title='Уборка · '+a.name;const r=state.rules[a.id]||{};html=`<div class="notice">Количество будет списано только после подтверждения завершённой уборки.</div><div class="stack">${state.products.filter(p=>r[p.id]>0).map(p=>`<div class="item"><div class="emoji">${p.emoji}</div><div class="grow"><b>${esc(p.name)}</b><div class="meta">Сейчас: ${qty(a.id,p)} ${esc(p.unit)}</div></div><b>−${r[p.id]}</b></div>`).join('')||'<div class="empty">Для этой квартиры пока не заданы нормы расхода.</div>'}</div><div class="field" style="margin-top:15px"><label>Комментарий (необязательно)</label><input id="cleanNote" placeholder="Например, уборка после выезда"></div><button class="btn" style="width:100%" onclick="completeClean('${a.id}')">✓ Уборка завершена — списать</button>`}if(type==='rule'){let a=ap(id||selected)||state.apartments[0];title='Нормы на уборку · '+a.name;html=`<form onsubmit="saveRules(event,'${a.id}')"><p class="smalltext" style="margin-top:0">Укажите, сколько расходуется на одну смену гостей. Для многоразовых вещей (бельё) лучше вести движение отдельно, а не безвозвратно списывать.</p>${state.products.map(p=>`<div class="rule"><span>${p.emoji} ${esc(p.name)}</span><input type="number" min="0" step="1" value="${Number(state.rules[a.id]?.[p.id]||0)}" name="${p.id}"></div>`).join('')}<button class="btn" style="width:100%;margin-top:15px">Сохранить нормы</button></form>`}if(type==='booking'){title='Новое заселение';html=`<form onsubmit="addBooking(event)"><div class="field"><label>Квартира</label><select name="apt">${state.apartments.map(a=>`<option value="${a.id}" ${selected===a.id?'selected':''}>${esc(a.name)}</option>`).join('')}</select></div><div class="cols"><div class="field"><label>Заезд</label><input name="checkin" type="date" value="${today()}" required></div><div class="field"><label>Выезд</label><input name="checkout" type="date" value="${today()}" required></div></div><div class="field"><label>Номер бронирования / пометка</label><input name="reference" placeholder="Например, Booking #12345"></div><div class="note" style="margin-bottom:13px">Создание бронирования не списывает запас. После выезда отметьте уборку как выполненную.</div><button class="btn" style="width:100%">Добавить</button></form>`}if(type==='photo'){title='Быстрое внесение по фото';html=`<div class="notice">Сфотографируйте предметы и назовите количество голосом, например: «пододеяльников 15». Фото прикладывается для проверки. Автоматическое распознавание количества по картинке в этой офлайн-версии ещё не подключено.</div><div class="field"><label>Фото (камера телефона)</label><input type="file" id="photoInput" accept="image/*" capture="environment" onchange="previewPhoto(event)"><img id="photoPreview" class="photo" style="display:none"></div><button class="btn secondary" onclick="listenVoice()" id="voiceBtn">🎙️ Назвать количество голосом</button><div class="field" style="margin-top:13px"><label>Квартира</label><select id="photoA">${state.apartments.map(a=>`<option value="${a.id}" ${a.id===selected?'selected':''}>${esc(a.name)}</option>`).join('')}</select></div><div class="field"><label>Предмет</label><select id="photoP">${state.products.map(p=>`<option value="${p.id}">${p.emoji} ${esc(p.name)}</option>`).join('')}</select></div><div class="field"><label>Количество</label><input type="number" min="0" id="photoN" placeholder="Например, 15"></div><div class="field"><label>Что сделать?</label><select id="photoMode"><option value="set">Установить остаток (например, всего 15)</option><option value="add">Добавить к остатку (например, привезли 15)</option></select></div><button class="btn" style="width:100%" onclick="savePhoto()">Внести в учёт</button><div id="voiceMsg" class="smalltext" style="margin-top:8px"></div>`}if(type==='import'){title='Импорт бронирований';html=`<div class="notice">Поддерживается CSV с колонками <b>apartment,checkin,checkout,reference</b> (даты YYYY-MM-DD) или резервная копия JSON. Название квартиры в CSV должно совпадать с названием в приложении.</div><input id="csvFile" type="file" accept=".csv,.json" style="width:100%;margin-bottom:13px"><button class="btn" style="width:100%" onclick="importBookings()">Загрузить</button><p class="smalltext">Одинаковые бронирования по номеру и датам повторно не импортируются.</p>`}if(type==='settings'){title='Данные и резервные копии';html=`<div class="stack"><button class="btn secondary" onclick="exportData()">⬇ Скачать резервную копию JSON</button><button class="btn light" onclick="exportCsv()">⬇ Скачать остатки CSV</button><button class="btn light" onclick="openModal('import')">⬆ Импорт CSV / JSON</button><div class="note">Данные хранятся только в этом браузере. Для работы нескольких сотрудников и автоматического подключения PMS потребуется общая облачная база.</div><button class="btn danger" onclick="resetApp()">Сбросить тестовые данные</button></div>`}t.textContent=title;b.innerHTML=html;d.showModal()}
-function closeM(){document.getElementById('modal').close()}function fd(e){e.preventDefault();return Object.fromEntries(new FormData(e.target))}function submitQuick(e){const f=fd(e),n=Number(f.n),old=qty(f.apt,f.product),delta=f.mode==='set'?n-old:f.mode==='take'?-Math.min(old,n):n;change(f.apt,f.product,delta,f.mode==='set'?'Инвентаризация':f.mode==='add'?'Пополнение':'Списание','Ручное изменение');closeM();save()}function addProduct(e){const f=fd(e),id=uid();state.products.push({id,name:f.name.trim(),emoji:f.emoji||'📦',unit:f.unit||'шт',min:Number(f.min)||0});closeM();save()}function addApt(e){const f=fd(e),id=uid();state.apartments.push({id,name:f.name.trim(),address:f.address,emoji:'🏡'});state.stock[id]={};state.rules[id]={};closeM();save()}function saveRules(e,a){const f=fd(e);state.rules[a]={};for(const p of state.products)state.rules[a][p.id]=Math.max(0,Number(f[p.id])||0);closeM();save()}function addBooking(e){const f=fd(e);if(f.checkout<f.checkin)return alert('Дата выезда раньше даты заезда');state.bookings.unshift({id:uid(),a:f.apt,checkin:f.checkin,checkout:f.checkout,reference:f.reference||'',done:false});closeM();save()}function completeClean(a,bookingId){let b=bookingId?state.bookings.find(x=>x.id===bookingId):null;if(b?.done)return;const r=state.rules[a]||{};let shortages=[];for(const p of state.products){const n=Number(r[p.id]||0);if(n>qty(a,p))shortages.push(p.name)}if(shortages.length&&!confirm('Недостаточно запаса: '+shortages.join(', ')+'. Списать доступное и зафиксировать нехватку?'))return;let applied=0;for(const p of state.products){const n=Number(r[p.id]||0);if(n>0){change(a,p,-Math.min(qty(a,p),n),'Уборка',b?.reference||document.getElementById('cleanNote')?.value||'После гостей');applied++}}if(b)b.done=true;if(!b)state.activity.unshift({id:uid(),date:new Date().toISOString(),kind:'Уборка',a,p:null,delta:0,note:document.getElementById('cleanNote')?.value||'Ручная уборка'});closeM();save();alert('Уборка отмечена. Обновлено позиций: '+applied)}function doneBooking(id){const b=state.bookings.find(x=>x.id===id);if(!b||b.done)return;completeClean(b.a,id)}function deleteBooking(id){if(confirm('Удалить запись о бронировании? Ранее списанные остатки автоматически не возвращаются.')){state.bookings=state.bookings.filter(x=>x.id!==id);save()}}
-function chooseA(a){selected=a;render()}function nav(p){page=p;render()}function render(){document.getElementById('tabs').innerHTML=[['dashboard','Обзор'],['stock','Остатки'],['rules','Нормы'],['bookings','Заселения'],['history','История']].map(([p,n])=>`<button class="tab ${p===page?'active':''}" onclick="nav('${p}')">${n}</button>`).join('');let h='';const aptPicker=`<select style="width:auto;min-width:140px" onchange="chooseA(this.value)"><option value="all" ${selected==='all'?'selected':''}>Все квартиры</option>${state.apartments.map(a=>`<option value="${a.id}" ${selected===a.id?'selected':''}>${esc(a.name)}</option>`).join('')}</select>`;if(page==='dashboard'){let low=lowItems();h=`<div class="heading"><h1>Обзор склада</h1><div class="toolbar" style="margin:0">${aptPicker}<button class="btn secondary small" onclick="openModal('photo')">📷 По фото</button></div></div><div class="grid"><div class="kpi"><span class="ico">🏠</span><div class="value">${scopeApts().length}</div><div class="label">Квартиры</div></div><div class="kpi"><span class="ico">📦</span><div class="value">${state.products.length}</div><div class="label">Виды запасов</div></div><div class="kpi"><span class="ico">⚠️</span><div class="value" style="color:${low.length?'var(--danger)':'var(--ok)'}">${low.length}</div><div class="label">Ниже минимума</div></div><div class="kpi"><span class="ico">🧹</span><div class="value">${state.bookings.filter(b=>!b.done&&scopeApts().some(a=>a.id===b.a)).length}</div><div class="label">Ожидают уборки</div></div></div><div class="two"><div class="panel"><div class="heading"><h2>Квартиры</h2><button class="btn light small" onclick="openModal('apartment')">＋ Добавить</button></div><div class="aptgrid">${scopeApts().map(a=>`<button class="apt" onclick="chooseA('${a.id}');nav('stock')"><div class="big">${a.emoji}</div><strong>${esc(a.name)}</strong><div class="meta">${esc(a.address)||'Учёт запасов'} · ${state.products.filter(p=>qty(a.id,p)<p.min).length} низких остатков</div></button>`).join('')}</div></div><div class="panel"><h2>Нужно пополнить</h2><div class="stack">${low.slice(0,7).map(x=>`<div class="item"><div class="emoji">${x.p.emoji}</div><div class="grow"><div class="name">${esc(x.p.name)}</div><div class="meta">${esc(x.a.name)}</div></div><div><div class="num negative">${x.q}</div><div class="smalltext">мин. ${x.p.min}</div></div></div>`).join('')||'<div class="empty">Все остатки в норме ✓</div>'}</div></div></div><div class="panel"><div class="heading"><h2>Быстрые действия</h2><button class="btn light small" onclick="openModal('settings')">⚙ Данные</button></div><div class="toolbar"><button class="btn secondary" onclick="openModal('quick')">＋ Пополнить запас</button><button class="btn secondary" onclick="openModal('booking')">📅 Добавить бронь</button><button class="btn secondary" onclick="openModal('clean','${selected==='all'?state.apartments[0]?.id:selected}')">🧹 Завершить уборку</button><button class="btn secondary" onclick="openModal('photo')">📷 Фото + голос</button></div></div>`}if(page==='stock'){h=`<div class="heading"><h1>Остатки</h1><div class="toolbar" style="margin:0">${aptPicker}<button class="btn small" onclick="openModal('quick')">＋ Изменить</button></div></div><div class="panel"><div class="heading"><h2>Товары и расходники</h2><button class="btn light small" onclick="openModal('product')">＋ Новый предмет</button></div><div class="tablewrap"><table><thead><tr><th>Предмет</th><th>В наличии</th><th>Минимум / кв.</th><th>Статус</th><th></th></tr></thead><tbody>${state.products.map(p=>{let n=stockTotal(p.id),low=scopeApts().some(a=>qty(a.id,p.id)<p.min);return `<tr><td><b>${p.emoji} ${esc(p.name)}</b><div class="meta">${esc(p.unit)}</div></td><td><span class="num">${n}</span> ${esc(p.unit)}</td><td>${p.min}</td><td><span class="chip ${low?'red':'green'}">${low?'Нужно пополнить':'В норме'}</span></td><td><button class="btn light small" onclick="openModal('quick')">Изменить</button></td></tr>`}).join('')}</tbody></table></div><div class="note">Если выбран пункт «Все квартиры», показана сумма остатков по всем квартирам.</div></div>`}if(page==='rules'){h=`<div class="heading"><h1>Нормы расхода</h1><button class="btn secondary" onclick="openModal('product')">＋ Предмет</button></div><div class="aptgrid">${state.apartments.map(a=>`<div class="apt" style="cursor:default"><div class="big">🧹</div><strong>${esc(a.name)}</strong><div class="stack" style="margin:12px 0">${state.products.filter(p=>state.rules[a.id]?.[p.id]>0).map(p=>`<div class="smalltext">${p.emoji} ${esc(p.name)}: <b>${state.rules[a.id][p.id]} ${esc(p.unit)}</b></div>`).join('')||'<div class="smalltext">Нормы ещё не заданы</div>'}</div><button class="btn secondary small" onclick="openModal('rule','${a.id}')">Настроить</button> <button class="btn light small" onclick="openModal('clean','${a.id}')">Уборка</button></div>`).join('')}</div>`}if(page==='bookings'){h=`<div class="heading"><h1>Заселения и уборки</h1><div class="toolbar" style="margin:0"><button class="btn light small" onclick="openModal('import')">⬆ CSV</button><button class="btn small" onclick="openModal('booking')">＋ Бронь</button></div></div><div class="panel"><div class="note" style="margin-bottom:15px">Ручной журнал на этом устройстве. Отметка «Уборка выполнена» списывает нормы один раз. Записи Smoobu показаны отдельно выше и пока не создают заданий.</div><div class="tablewrap"><table><thead><tr><th>Квартира</th><th>Заезд → выезд</th><th>Бронирование</th><th>Статус</th><th>Действия</th></tr></thead><tbody>${state.bookings.map(b=>`<tr><td><b>${esc(ap(b.a)?.name||'Удалена')}</b></td><td>${esc(b.checkin)}<br>→ ${esc(b.checkout)}</td><td>${esc(b.reference||'—')}</td><td><span class="chip ${b.done?'green':''}">${b.done?'✓ Убрано':'Ожидает уборки'}</span></td><td><div class="actions">${b.done?'':`<button class="btn small" onclick="doneBooking('${b.id}')">✓ Убрано</button>`}<button class="btn light small" onclick="deleteBooking('${b.id}')">×</button></div></td></tr>`).join('')||'<tr><td colspan="5" class="empty">Бронирований пока нет</td></tr>'}</tbody></table></div></div>`}if(page==='history'){h=`<div class="heading"><h1>История операций</h1><button class="btn light small" onclick="openModal('settings')">⬇ Экспорт</button></div><div class="panel"><div class="stack">${state.activity.slice(0,100).map(x=>`<div class="item"><div class="emoji">${pr(x.p)?.emoji||'🧹'}</div><div class="grow"><div class="name">${esc(x.kind)} · ${esc(pr(x.p)?.name||'Уборка')}</div><div class="meta">${esc(ap(x.a)?.name||'—')} · ${new Date(x.date).toLocaleString('ru-RU')} · ${esc(x.note||'')}</div></div><div class="num ${x.delta<0?'negative':'positive'}">${x.delta>0?'+':''}${x.delta||'—'}</div></div>`).join('')||'<div class="empty">Операций пока нет</div>'}</div></div>`}document.getElementById('view').innerHTML=h}
+let page='dashboard',selected='all';const uid=()=>('id'+Date.now()+Math.random().toString(36).slice(2,6));const today=()=>new Date().toISOString().slice(0,10);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}function ap(id){return state.apartments.find(a=>a.id===id)}function pr(id){return state.products.find(p=>p.id===id)}function qty(a,p){return Number(state.stock[a]?.[p]||0)}function scopeApts(){return selected==='all'?state.apartments:state.apartments.filter(a=>a.id===selected)}function stockTotal(p){return scopeApts().reduce((s,a)=>s+qty(a.id,p),0)}function log(kind,a,p,delta,note){state.activity.unshift({id:uid(),date:new Date().toISOString(),kind,a,p,delta,note});state.activity=state.activity.slice(0,300)}function change(a,p,d,kind,note){state.stock[a]??={};state.stock[a][p]=Math.max(0,qty(a,p)+d);log(kind,a,p,d,note)}function lowItems(){return scopeApts().flatMap(a=>state.products.filter(p=>qty(a.id,p)<Number(p.min||0)).map(p=>({a,p,q:qty(a.id,p)})))}function openModal(type,id){const d=document.getElementById('modal'),b=document.getElementById('modalBody'),t=document.getElementById('modalTitle');let html='',title='';if(type==='quick'){title='Добавить или скорректировать';html=`<form onsubmit="submitQuick(event)"><div class="field"><label>Квартира</label><select name="apt" required>${state.apartments.map(a=>`<option value="${a.id}" ${selected===a.id?'selected':''}>${esc(a.name)}</option>`).join('')}</select></div><div class="field"><label>Предмет</label><select name="product" required>${state.products.map(p=>`<option value="${p.id}">${p.emoji} ${esc(p.name)}</option>`).join('')}</select></div><div class="cols"><div class="field"><label>Операция</label><select name="mode"><option value="add">Пополнить (+)</option><option value="take">Списать (−)</option><option value="set">Установить точный остаток</option></select></div><div class="field"><label>Количество</label><input type="number" min="0" step="1" value="1" name="n" required></div></div><button class="btn" style="width:100%">Сохранить</button></form>`}if(type==='product'){title='Новый предмет';html=`<form onsubmit="addProduct(event)"><div class="field"><label>Название</label><input name="name" required placeholder="Например, шампунь"></div><div class="cols"><div class="field"><label>Значок (emoji)</label><input name="emoji" value="📦"></div><div class="field"><label>Единица</label><input name="unit" value="шт"></div></div><div class="field"><label>Минимальный остаток на квартиру</label><input type="number" name="min" min="0" value="5"></div><button class="btn" style="width:100%">Добавить</button></form>`}if(type==='apartment'){title='Новая квартира';html=`<form onsubmit="addApt(event)"><div class="field"><label>Название</label><input name="name" required placeholder="Например, Апартаменты 3"></div><div class="field"><label>Район / адрес (необязательно)</label><input name="address"></div><button class="btn" style="width:100%">Добавить квартиру</button></form>`}if(type==='clean'){let a=ap(id||selected)||state.apartments[0];title='Уборка · '+a.name;const r=state.rules[a.id]||{};html=`<div class="notice">Количество будет списано только после подтверждения завершённой уборки.</div><div class="stack">${state.products.filter(p=>r[p.id]>0).map(p=>`<div class="item"><div class="emoji">${p.emoji}</div><div class="grow"><b>${esc(p.name)}</b><div class="meta">Сейчас: ${qty(a.id,p)} ${esc(p.unit)}</div></div><b>${zmReusable(p)?'Без списания · ':'−'}${r[p.id]}</b></div>`).join('')||'<div class="empty">Для этой квартиры пока не заданы нормы расхода.</div>'}</div><div class="field" style="margin-top:15px"><label>Комментарий (необязательно)</label><input id="cleanNote" placeholder="Например, уборка после выезда"></div><button class="btn" style="width:100%" onclick="completeClean('${a.id}')">✓ Уборка завершена — списать</button>`}if(type==='rule'){let a=ap(id||selected)||state.apartments[0];title='Нормы на уборку · '+a.name;html=`<form onsubmit="saveRules(event,'${a.id}')"><p class="smalltext" style="margin-top:0">Укажите, сколько расходуется на одну смену гостей. Для многоразовых вещей (бельё) лучше вести движение отдельно, а не безвозвратно списывать.</p>${state.products.map(p=>`<div class="rule"><span>${p.emoji} ${esc(p.name)}</span><input type="number" min="0" step="1" value="${Number(state.rules[a.id]?.[p.id]||0)}" name="${p.id}"></div>`).join('')}<button class="btn" style="width:100%;margin-top:15px">Сохранить нормы</button></form>`}if(type==='booking'){title='Новое заселение';html=`<form onsubmit="addBooking(event)"><div class="field"><label>Квартира</label><select name="apt">${state.apartments.map(a=>`<option value="${a.id}" ${selected===a.id?'selected':''}>${esc(a.name)}</option>`).join('')}</select></div><div class="cols"><div class="field"><label>Заезд</label><input name="checkin" type="date" value="${today()}" required></div><div class="field"><label>Выезд</label><input name="checkout" type="date" value="${today()}" required></div></div><div class="field"><label>Номер бронирования / пометка</label><input name="reference" placeholder="Например, Booking #12345"></div><div class="note" style="margin-bottom:13px">Создание бронирования не списывает запас. После выезда отметьте уборку как выполненную.</div><button class="btn" style="width:100%">Добавить</button></form>`}if(type==='photo'){title='Быстрое внесение по фото';html=`<div class="notice">Сделайте фото и укажите количество вручную или голосом. Фото сохраняется в истории на этом устройстве. Распознавание количества по изображению пока не подключено.</div><div class="field"><label>Фото (камера телефона)</label><input type="file" id="photoInput" accept="image/*" capture="environment" onchange="previewPhoto(event)"><button type="button" class="btn light small" id="zmRemovePhoto" hidden onclick="zmClearPhoto()">Удалить фото</button><img id="photoPreview" class="photo" style="display:none"></div><button class="btn secondary" onclick="listenVoice()" id="voiceBtn">🎙️ Назвать количество голосом</button><div class="field" style="margin-top:13px"><label>Квартира</label><select id="photoA">${state.apartments.map(a=>`<option value="${a.id}" ${a.id===selected?'selected':''}>${esc(a.name)}</option>`).join('')}</select></div><div class="field"><label>Предмет</label><select id="photoP">${state.products.map(p=>`<option value="${p.id}">${p.emoji} ${esc(p.name)}</option>`).join('')}</select></div><div class="field"><label>Количество</label><input type="number" min="0" id="photoN" placeholder="Например, 15"></div><div class="field"><label>Что сделать?</label><select id="photoMode"><option value="set">Установить остаток (например, всего 15)</option><option value="add">Добавить к остатку (например, привезли 15)</option></select></div><button class="btn" id="zmSavePhotoBtn" style="width:100%" onclick="savePhoto()">Внести в учёт</button><div id="voiceMsg" class="smalltext" style="margin-top:8px"></div>`}if(type==='import'){title='Импорт бронирований';html=`<div class="notice">Поддерживается CSV с колонками <b>apartment,checkin,checkout,reference</b> (даты YYYY-MM-DD) или резервная копия JSON. Название квартиры в CSV должно совпадать с названием в приложении.</div><input id="csvFile" type="file" accept=".csv,.json" style="width:100%;margin-bottom:13px"><button class="btn" style="width:100%" onclick="importBookings()">Загрузить</button><p class="smalltext">Одинаковые бронирования по номеру и датам повторно не импортируются.</p>`}if(type==='settings'){title='Данные и резервные копии';html=`<div class="stack"><button class="btn" id="zmBackupButton" onclick="zmFullBackup()">⬇ Полная резервная копия</button><p class="smalltext" id="zmBackupStatus">Оба склада, нормы, история, видимые настройки и вложения. Без паролей и токенов.</p><button class="btn secondary" onclick="exportData()">⬇ Скачать резервную копию квартир JSON</button><button class="btn light" onclick="ss3Export()">⬇ Скачать копию общего склада и 3 этажа</button><button class="btn light" onclick="exportCsv()">⬇ Скачать остатки CSV</button><button class="btn light" onclick="openModal('import')">⬆ Импорт CSV / JSON</button><div class="note">Данные хранятся только в этом браузере. Для работы нескольких сотрудников и автоматического подключения PMS потребуется общая облачная база.</div><button class="btn danger" onclick="resetApp()">Сбросить тестовые данные</button></div>`}t.textContent=title;b.innerHTML=html;d.showModal()}
+function closeM(){document.getElementById('modal').close()}function fd(e){e.preventDefault();return Object.fromEntries(new FormData(e.target))}function submitQuick(e){const f=fd(e),n=Number(f.n),old=qty(f.apt,f.product),delta=f.mode==='set'?n-old:f.mode==='take'?-Math.min(old,n):n;change(f.apt,f.product,delta,f.mode==='set'?'Инвентаризация':f.mode==='add'?'Пополнение':'Списание','Ручное изменение');closeM();save()}function addProduct(e){const f=fd(e),id=uid();state.products.push({id,name:f.name.trim(),emoji:f.emoji||'📦',unit:f.unit||'шт',min:Number(f.min)||0});closeM();save()}function addApt(e){const f=fd(e),id=uid();state.apartments.push({id,name:f.name.trim(),address:f.address,emoji:'🏡'});state.stock[id]={};state.rules[id]={};closeM();save()}function saveRules(e,a){const f=fd(e);state.rules[a]={};for(const p of state.products)state.rules[a][p.id]=Math.max(0,Number(f[p.id])||0);closeM();save()}function addBooking(e){const f=fd(e);if(f.checkout<f.checkin)return alert('Дата выезда раньше даты заезда');state.bookings.unshift({id:uid(),a:f.apt,checkin:f.checkin,checkout:f.checkout,reference:f.reference||'',done:false});closeM();save()}function zmReusable(p){return p.reusable===true || (p.reusable!==false && /пододеял|наволоч|простын|полотенц|покрывал|подуш|халат|наперник|плед|постель|матрас/i.test(String(p.name)));}function completeClean(a,bookingId){let b=bookingId?state.bookings.find(x=>x.id===bookingId):null;if(b?.done)return;const r=state.rules[a]||{};let shortages=[];for(const p of state.products){const n=Number(r[p.id]||0);if(!zmReusable(p)&&n>qty(a,p.id))shortages.push(p.name)}if(shortages.length&&!confirm('Недостаточно запаса: '+shortages.join(', ')+'. Списать доступное и зафиксировать нехватку?'))return;let applied=0;for(const p of state.products){const n=Number(r[p.id]||0);if(n>0&&!zmReusable(p)){change(a,p.id,-Math.min(qty(a,p.id),n),'Уборка',b?.reference||document.getElementById('cleanNote')?.value||'После гостей');applied++}}if(b)b.done=true;if(!b)state.activity.unshift({id:uid(),date:new Date().toISOString(),kind:'Уборка',a,p:null,delta:0,note:document.getElementById('cleanNote')?.value||'Ручная уборка'});closeM();save();alert('Уборка отмечена. Обновлено позиций: '+applied)}function doneBooking(id){const b=state.bookings.find(x=>x.id===id);if(!b||b.done)return;completeClean(b.a,id)}function deleteBooking(id){if(confirm('Удалить запись о бронировании? Ранее списанные остатки автоматически не возвращаются.')){state.bookings=state.bookings.filter(x=>x.id!==id);save()}}
+function chooseA(a){selected=a;render()}function nav(p){page=p;render()}function render(){document.getElementById('tabs').innerHTML=[['dashboard','Обзор'],['stock','Остатки'],['rules','Нормы'],['bookings','Заселения'],['history','История']].map(([p,n])=>`<button class="tab ${p===page?'active':''}" onclick="nav('${p}')">${n}</button>`).join('');let h='';const aptPicker=`<select style="width:auto;min-width:140px" onchange="chooseA(this.value)"><option value="all" ${selected==='all'?'selected':''}>Все квартиры</option>${state.apartments.map(a=>`<option value="${a.id}" ${selected===a.id?'selected':''}>${esc(a.name)}</option>`).join('')}</select>`;if(page==='dashboard'){let low=lowItems();h=`<div class="heading"><h1>Обзор склада</h1><div class="toolbar" style="margin:0">${aptPicker}<button class="btn secondary small" onclick="openModal('photo')">📷 По фото</button></div></div><div class="grid"><div class="kpi"><span class="ico">🏠</span><div class="value">${scopeApts().length}</div><div class="label">Квартиры</div></div><div class="kpi"><span class="ico">📦</span><div class="value">${state.products.length}</div><div class="label">Виды запасов</div></div><div class="kpi"><span class="ico">⚠️</span><div class="value" style="color:${low.length?'var(--danger)':'var(--ok)'}">${low.length}</div><div class="label">Ниже минимума</div></div><div class="kpi"><span class="ico">🧹</span><div class="value">${state.bookings.filter(b=>!b.done&&scopeApts().some(a=>a.id===b.a)).length}</div><div class="label">Ожидают уборки</div></div></div><div class="two"><div class="panel"><div class="heading"><h2>Квартиры</h2><button class="btn light small" onclick="openModal('apartment')">＋ Добавить</button></div><div class="aptgrid">${scopeApts().map(a=>`<button class="apt" onclick="chooseA('${a.id}');nav('stock')"><div class="big">${a.emoji}</div><strong>${esc(a.name)}</strong><div class="meta">${esc(a.address)||'Учёт запасов'} · ${state.products.filter(p=>qty(a.id,p)<p.min).length} низких остатков</div></button>`).join('')}</div></div><div class="panel"><h2>Нужно пополнить</h2><div class="stack">${low.slice(0,7).map(x=>`<div class="item"><div class="emoji">${x.p.emoji}</div><div class="grow"><div class="name">${esc(x.p.name)}</div><div class="meta">${esc(x.a.name)}</div></div><div><div class="num negative">${x.q}</div><div class="smalltext">мин. ${x.p.min}</div></div></div>`).join('')||'<div class="empty">Все остатки в норме ✓</div>'}</div></div></div><div class="panel"><div class="heading"><h2>Быстрые действия</h2><button class="btn light small" onclick="openModal('settings')">⚙ Данные</button></div><div class="toolbar"><button class="btn secondary" onclick="openModal('quick')">＋ Пополнить запас</button><button class="btn secondary" onclick="openModal('booking')">📅 Добавить бронь</button><button class="btn secondary" onclick="openModal('clean','${selected==='all'?state.apartments[0]?.id:selected}')">🧹 Завершить уборку</button><button class="btn secondary" onclick="openModal('photo')">📷 Фото + голос</button></div></div>`}if(page==='stock'){h=`<div class="heading"><h1>Остатки</h1><div class="toolbar" style="margin:0">${aptPicker}<button class="btn small" onclick="openModal('quick')">＋ Изменить</button></div></div><div class="panel"><div class="heading"><h2>Товары и расходники</h2><button class="btn light small" onclick="openModal('product')">＋ Новый предмет</button></div><div class="tablewrap"><table><thead><tr><th>Предмет</th><th>В наличии</th><th>Минимум / кв.</th><th>Статус</th><th></th></tr></thead><tbody>${state.products.map(p=>{let n=stockTotal(p.id),low=scopeApts().some(a=>qty(a.id,p.id)<p.min);return `<tr><td><b>${p.emoji} ${esc(p.name)}</b><div class="meta">${esc(p.unit)}</div></td><td><span class="num">${n}</span> ${esc(p.unit)}</td><td>${p.min}</td><td><span class="chip ${low?'red':'green'}">${low?'Нужно пополнить':'В норме'}</span></td><td><button class="btn light small" onclick="openModal('quick')">Изменить</button></td></tr>`}).join('')}</tbody></table></div><div class="note">Если выбран пункт «Все квартиры», показана сумма остатков по всем квартирам.</div></div>`}if(page==='rules'){h=`<div class="heading"><h1>Нормы расхода</h1><button class="btn secondary" onclick="openModal('product')">＋ Предмет</button></div><div class="aptgrid">${state.apartments.map(a=>`<div class="apt" style="cursor:default"><div class="big">🧹</div><strong>${esc(a.name)}</strong><div class="stack" style="margin:12px 0">${state.products.filter(p=>state.rules[a.id]?.[p.id]>0).map(p=>`<div class="smalltext">${p.emoji} ${esc(p.name)}: <b>${state.rules[a.id][p.id]} ${esc(p.unit)}</b></div>`).join('')||'<div class="smalltext">Нормы ещё не заданы</div>'}</div><button class="btn secondary small" onclick="openModal('rule','${a.id}')">Настроить</button> <button class="btn light small" onclick="openModal('clean','${a.id}')">Уборка</button></div>`).join('')}</div>`}if(page==='bookings'){h=`<div class="heading"><h1>Заселения и уборки</h1><div class="toolbar" style="margin:0"><button class="btn light small" onclick="openModal('import')">⬆ CSV</button><button class="btn small" onclick="openModal('booking')">＋ Бронь</button></div></div><div class="panel"><div class="note" style="margin-bottom:15px">Ручной журнал на этом устройстве. Отметка «Уборка выполнена» списывает нормы один раз. Записи Smoobu показаны отдельно выше и пока не создают заданий.</div><div class="tablewrap"><table><thead><tr><th>Квартира</th><th>Заезд → выезд</th><th>Бронирование</th><th>Статус</th><th>Действия</th></tr></thead><tbody>${state.bookings.map(b=>`<tr><td><b>${esc(ap(b.a)?.name||'Удалена')}</b></td><td>${esc(b.checkin)}<br>→ ${esc(b.checkout)}</td><td>${esc(b.reference||'—')}</td><td><span class="chip ${b.done?'green':''}">${b.done?'✓ Убрано':'Ожидает уборки'}</span></td><td><div class="actions">${b.done?'':`<button class="btn small" onclick="doneBooking('${b.id}')">✓ Убрано</button>`}<button class="btn light small" onclick="deleteBooking('${b.id}')">×</button></div></td></tr>`).join('')||'<tr><td colspan="5" class="empty">Бронирований пока нет</td></tr>'}</tbody></table></div></div>`}if(page==='history'){h=`<div class="heading"><h1>История операций</h1><button class="btn light small" onclick="openModal('settings')">⬇ Экспорт</button></div><div class="panel"><div class="stack">${state.activity.slice(0,100).map(x=>`<div class="item"><div class="emoji">${pr(x.p)?.emoji||'🧹'}</div><div class="grow"><div class="name">${esc(x.kind)} · ${esc(pr(x.p)?.name||'Уборка')}</div><div class="meta">${esc(ap(x.a)?.name||'—')} · ${new Date(x.date).toLocaleString('ru-RU')} · ${esc(x.note||'')}</div></div>${x.mediaId&&/^id[a-zA-Z0-9]+$/.test(x.mediaId)?'<button class="btn light small" type="button" onclick="showMedia(\''+x.mediaId+'\')">📷 Фото</button>':''}<div class="num ${x.delta<0?'negative':'positive'}">${x.delta>0?'+':''}${x.delta||'—'}</div></div>`).join('')||'<div class="empty">Операций пока нет</div>'}</div></div>`}document.getElementById('view').innerHTML=h}
 let photoURL='';function previewPhoto(e){const f=e.target.files?.[0];if(!f)return;if(photoURL)URL.revokeObjectURL(photoURL);photoURL=URL.createObjectURL(f);const img=document.getElementById('photoPreview');img.src=photoURL;img.style.display='block'}function listenVoice(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;const msg=document.getElementById('voiceMsg');if(!SR){msg.textContent='Голосовой ввод не поддерживается в этом браузере. Введите количество вручную.';return}const r=new SR();r.lang='ru-RU';r.onresult=e=>{const s=e.results[0][0].transcript.toLowerCase();msg.textContent='Распознано: '+s;const m=s.match(/\d+/);if(m)document.getElementById('photoN').value=m[0];const match=state.products.find(p=>s.includes(p.name.toLowerCase().slice(0,Math.max(4,p.name.length-2))));if(match)document.getElementById('photoP').value=match.id};r.onerror=()=>msg.textContent='Не удалось распознать речь. Введите количество вручную.';r.start();msg.textContent='Слушаю…'}function savePhoto(){const a=document.getElementById('photoA').value,p=document.getElementById('photoP').value,n=Number(document.getElementById('photoN').value),mode=document.getElementById('photoMode').value;if(!document.getElementById('photoN').value||n<0)return alert('Укажите количество');change(a,p,mode==='set'?n-qty(a,p):n,'Фото / голос','Запись с фото (изображение не сохраняется)');closeM();save()}
 function download(name,text,type){const url=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1200)}function exportData(){download('staystock-backup-'+today()+'.json',JSON.stringify(state,null,2),'application/json');closeM()}function exportCsv(){let s='Квартира;Предмет;Остаток;Ед;Минимум\n';for(let a of state.apartments)for(let p of state.products)s+=[a.name,p.name,qty(a.id,p.id),p.unit,p.min].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')+'\n';download('staystock-stock-'+today()+'.csv','\ufeff'+s,'text/csv;charset=utf-8');closeM()}function parseCSV(text){const lines=text.replace(/^\ufeff/,'').trim().split(/\r?\n/);const sep=lines[0].includes(';')?';':',';const split=line=>{let arr=[],buf='',quoted=false;for(let i=0;i<line.length;i++){let c=line[i];if(c==='"'){if(quoted&&line[i+1]==='"'){buf+='"';i++}else quoted=!quoted}else if(c===sep&&!quoted){arr.push(buf.trim());buf=''}else buf+=c}arr.push(buf.trim());return arr};const header=split(lines.shift()).map(x=>x.toLowerCase().trim());return lines.filter(Boolean).map(l=>Object.fromEntries(split(l).map((v,i)=>[header[i],v])))}async function importBookings(){const file=document.getElementById('csvFile')?.files?.[0];if(!file)return alert('Выберите файл');let text=await file.text(),count=0;if(file.name.toLowerCase().endsWith('.json')){try{let data=JSON.parse(text);if(data.apartments&&data.products&&data.stock&&data.rules){if(!confirm('Восстановить резервную копию? Текущие данные будут заменены.'))return;state=data;selected='all';closeM();save();return}if(!Array.isArray(data))throw Error('Формат JSON не подходит');for(const row of data)count+=insertRow(row)}catch(e){return alert('Ошибка JSON: '+e.message)}}else{for(const row of parseCSV(text))count+=insertRow(row)}closeM();save();alert('Добавлено бронирований: '+count)}function insertRow(row){const a=state.apartments.find(x=>x.name.toLowerCase()===String(row.apartment||'').trim().toLowerCase());if(!a||!/\d{4}-\d\d-\d\d/.test(row.checkin||'')||!/\d{4}-\d\d-\d\d/.test(row.checkout||''))return 0;const ref=String(row.reference||'');if(state.bookings.some(b=>b.a===a.id&&b.checkin===row.checkin&&b.checkout===row.checkout&&b.reference===ref))return 0;state.bookings.unshift({id:uid(),a:a.id,checkin:row.checkin,checkout:row.checkout,reference:ref,done:false});return 1}function resetApp(){if(confirm('Удалить все изменения и вернуть тестовые данные?')){state=defaults();selected='all';page='dashboard';closeM();save()}}render();
 </script><style>
@@ -54,17 +54,17 @@ async function listMedia(bookingId,phase){const db=await mediaDB();return new Pr
 async function showMedia(id){const db=await mediaDB();const x=await new Promise((res,rej)=>{const r=db.transaction('files','readonly').objectStore('files').get(id);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});db.close();if(!x)return alert('Файл не найден');const url=URL.createObjectURL(x.file),a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.download=x.name||'media';a.click();setTimeout(()=>URL.revokeObjectURL(url),45000)}
 function cleanerUrl(){return location.href.split('?')[0].split('#')[0]+'?role=cleaner'}
 function switchMode(mode){cleanerMode=mode==='cleaner';const u=new URL(location.href);if(cleanerMode)u.searchParams.set('role','cleaner');else u.searchParams.delete('role');history.replaceState(null,'',u);render()}
-function openCleanerShare(){const url=cleanerUrl();if(location.protocol==='file:'){alert('Для личной ссылки уборщице приложение нужно сначала опубликовать на сайте с защищёнными аккаунтами. Сейчас это локальная демоверсия.');return}navigator.clipboard?.writeText(url).then(()=>alert('Демонстрационная ссылка скопирована. Она НЕ ограничивает доступ надёжно и не синхронизирует данные между устройствами.')).catch(()=>prompt('Демонстрационная ссылка:',url))}
+function openCleanerShare(){const url=cleanerUrl();if(location.protocol==='file:'){alert('Для личной ссылки Алле приложение нужно сначала опубликовать на сайте с защищёнными аккаунтами. Сейчас это локальная демоверсия.');return}navigator.clipboard?.writeText(url).then(()=>alert('Демонстрационная ссылка скопирована. Она НЕ ограничивает доступ надёжно и не синхронизирует данные между устройствами.')).catch(()=>prompt('Демонстрационная ссылка:',url))}
 function getCleaning(b){return state.cleaningRecords[b.id]||{beforeNote:'',afterNote:'',usage:{},status:'new'}}
 function setCleanNote(id,phase,val){let r=state.cleaningRecords[id] ||= {usage:{},status:'new'};r[phase+'Note']=val;localStorage.setItem(KEY,JSON.stringify(state))}
 function setUse(id,p,n){let r=state.cleaningRecords[id] ||= {usage:{},status:'new'};r.usage||={};r.usage[p]=Math.max(0,Number(n)||0);localStorage.setItem(KEY,JSON.stringify(state))}
 async function addCleanerFiles(bookingId,phase,files){const status=document.getElementById('uploadStatus'+phase);const arr=Array.from(files||[]);if(!arr.length)return;status.textContent='Сохраняю '+arr.length+' файл(ов)…';try{for(const file of arr)await putMedia(file,bookingId,phase);status.textContent='Сохранено: '+arr.length+'. Файлы доступны только в этом браузере.';await renderAttachments(bookingId,phase)}catch(e){status.textContent='Не удалось сохранить файл: '+e.message+' (проверьте память телефона)'}}
 async function renderAttachments(bookingId,phase){let node=document.getElementById('files'+phase);if(!node)return;try{let items=await listMedia(bookingId,phase);node.innerHTML=items.map(x=>`<button class="btn light small" style="margin:3px" onclick="showMedia('${x.id}')">${x.type.startsWith('video')?'🎬':'📷'} ${esc(x.name)}</button>`).join('')||'<span class="mediaCount">Вложений пока нет</span>'}catch{node.textContent='Хранилище файлов недоступно'}}
 function enterCleaning(id){const b=state.bookings.find(x=>x.id===id);if(!b)return;window.currentCleaning=id;renderCleanerTask(id)}
-function cleanerHome(){const rows=[...state.bookings].sort((a,b)=>a.checkout.localeCompare(b.checkout));document.getElementById('view').innerHTML=`<div class="heading"><div><h1>Мои уборки</h1><p class="smalltext">Для уборщицы: только квартиры, даты заезда и выезда, расход и отчёт об уборке.</p></div></div>${rows.map(b=>`<div class="cleaner-card"><div class="phasebadge">${b.done?'✓ Уборка выполнена':'● Ожидает уборки'}</div><h2 style="margin:8px 0">${esc(ap(b.a)?.name||'Квартира')}</h2><span class="date-pill">↗ Выезд: ${esc(b.checkout)}</span><span class="date-pill">↘ Заезд: ${esc(b.checkin)}</span><div style="margin-top:14px"><button class="btn" onclick="enterCleaning('${b.id}')">${b.done?'Посмотреть отчёт':'Открыть уборку'}</button></div></div>`).join('')||'<div class="cleaner-card">Пока нет уборок. Администратор может добавить бронь в разделе «Заселения».</div>'}<div class="warningbox" style="font-size:12px">Демонстрационный режим: ссылка не защищена паролем, а данные не синхронизируются между телефонами. Для доступа реальной уборщицы потребуется облачный сервер и аккаунт сотрудника.</div>`}
-async function renderCleanerTask(id){let b=state.bookings.find(x=>x.id===id);if(!b)return cleanerHome();const r=getCleaning(b),items=state.products,standard=state.rules[b.a]||{};document.getElementById('view').innerHTML=`<button class="btn light small" onclick="window.currentCleaning=null;render()">← Все уборки</button><div class="cleaner-card"><div class="phasebadge">${b.done?'✓ Завершена':'● Уборка в работе'}</div><h1 style="margin:9px 0">${esc(ap(b.a)?.name||'Квартира')}</h1><span class="date-pill">Выезд: ${esc(b.checkout)}</span><span class="date-pill">Заезд: ${esc(b.checkin)}</span><p class="smalltext">Отметьте состояние до уборки, затем фактический расход и приложите отчёт после уборки.</p></div><div class="cleaner-card"><div class="stephead">1. До уборки</div><div class="field"><label>Замечания / повреждения / чего не хватает</label><textarea ${b.done?'disabled':''} rows="3" placeholder="Например, нет полотенца, пятно на диване" oninput="setCleanNote('${b.id}','before',this.value)">${esc(r.beforeNote||'')}</textarea></div><label style="display:block;margin-bottom:7px;font-weight:650">Фото и видео до уборки</label><input ${b.done?'disabled':''} type="file" accept="image/*,video/*" multiple onchange="addCleanerFiles('${b.id}','before',this.files)"><div class="camerahelp">На телефоне можно снять фото или видео прямо из формы. Файлы остаются на этом устройстве.</div><div id="filesbefore" class="media-row"></div><div id="uploadStatusbefore" class="mediaCount"></div></div><div class="cleaner-card"><div class="stephead">2. Что использовано</div><p class="smalltext">Укажите фактическое количество. Предложены нормы для этой квартиры, но можно их изменить.</p>${items.map(p=>`<div class="qtyrow"><div><strong>${p.emoji} ${esc(p.name)}</strong><div class="meta">${esc(p.unit)} · норма ${Number(standard[p.id]||0)}</div></div><input aria-label="Количество ${esc(p.name)}" type="number" min="0" step="1" ${b.done?'disabled':''} value="${r.usage?.[p.id]??Number(standard[p.id]||0)}" oninput="setUse('${b.id}','${p.id}',this.value)"></div>`).join('')}</div><div class="cleaner-card"><div class="stephead">3. После уборки</div><div class="field"><label>Комментарий по результату</label><textarea ${b.done?'disabled':''} rows="3" placeholder="Например, готово к заезду" oninput="setCleanNote('${b.id}','after',this.value)">${esc(r.afterNote||'')}</textarea></div><label style="display:block;margin-bottom:7px;font-weight:650">Фото и видео после уборки</label><input ${b.done?'disabled':''} type="file" accept="image/*,video/*" multiple onchange="addCleanerFiles('${b.id}','after',this.files)"><div class="camerahelp">Добавьте фотографии чистой кухни, спальни, ванной и общий вид квартиры.</div><div id="filesafter" class="media-row"></div><div id="uploadStatusafter" class="mediaCount"></div>${b.done?'<div class="notice">Отчёт завершён. Повторное списание заблокировано.</div>':`<button class="btn" style="width:100%;margin-top:17px;padding:15px" onclick="finishCleanerBooking('${b.id}')">✓ Завершить уборку и списать расход</button>`}</div>`;renderAttachments(id,'before');renderAttachments(id,'after')}
-function finishCleanerBooking(id){const b=state.bookings.find(x=>x.id===id);if(!b||b.done)return;const rec=state.cleaningRecords[id]||{};let usage={};for(let p of state.products)usage[p.id]=Math.max(0,Number(rec.usage?.[p.id]??state.rules[b.a]?.[p.id]??0)||0);let short=state.products.filter(p=>usage[p.id]>qty(b.a,p.id));let msg='Завершить уборку и списать указанные количества из запасов?';if(short.length)msg+='\nВНИМАНИЕ: недостаток '+short.map(p=>p.name+' ('+qty(b.a,p.id)+' из '+usage[p.id]+')').join(', ')+'. Будет списано только доступное количество.';if(!confirm(msg))return;const doneRec=state.cleaningRecords[id] ||= {};doneRec.usage=usage;doneRec.status='done';doneRec.finishedAt=new Date().toISOString();doneRec.shortages=short.map(p=>p.name);for(const p of state.products){if(usage[p.id]>0)change(b.a,p.id,-Math.min(qty(b.a,p.id),usage[p.id]),'Уборка (факт)','Бронирование '+(b.reference||id))}b.done=true;save();window.currentCleaning=id;renderCleanerTask(id)}
-function adminCleanings(){const rows=[...state.bookings].sort((a,b)=>b.checkout.localeCompare(a.checkout));document.getElementById('view').innerHTML=`<div class="heading"><h1>Отчёты уборок</h1><div class="toolbar"><button class="btn secondary" onclick="switchMode('cleaner')">🧹 Открыть вид уборщицы</button><button class="btn light" onclick="openCleanerShare()">🔗 Ссылка для уборщицы</button></div></div><div class="notice">Здесь видны статусы, расход и комментарии. Фото и видео сохраняются в IndexedDB только на текущем устройстве. Это прототип, не общая база сотрудников.</div>${rows.map(b=>{let r=getCleaning(b);return `<div class="cleaner-card"><h2>${esc(ap(b.a)?.name||'Квартира')} · ${esc(b.checkout)}</h2><span class="chip ${b.done?'green':''}">${b.done?'Завершена':'В работе'}</span><p class="smalltext"><b>До:</b> ${esc(r.beforeNote||'—')}<br><b>После:</b> ${esc(r.afterNote||'—')}</p><p class="smalltext"><b>Расход:</b> ${state.products.filter(p=>Number(r.usage?.[p.id]||0)>0).map(p=>esc(p.name)+' × '+r.usage[p.id]).join('; ')||'Пока не внесён'}</p><div class="toolbar"><button class="btn light small" onclick="adminSeeMedia('${b.id}')">📷 Фото/видео</button><button class="btn secondary small" onclick="switchMode('cleaner');enterCleaning('${b.id}')">Открыть уборку</button></div><div id="mediaReport${b.id}"></div></div>`}).join('')||'<div class="cleaner-card">Уборок пока нет</div>'}`}
+function cleanerHome(){const rows=[...state.bookings].sort((a,b)=>a.checkout.localeCompare(b.checkout));document.getElementById('view').innerHTML=`<div class="heading"><div><h1>Мои уборки</h1><p class="smalltext">Для Аллы: только квартиры, даты заезда и выезда, расход и отчёт об уборке.</p></div></div>${rows.map(b=>`<div class="cleaner-card"><div class="phasebadge">${b.done?'✓ Уборка выполнена':'● Ожидает уборки'}</div><h2 style="margin:8px 0">${esc(ap(b.a)?.name||'Квартира')}</h2><span class="date-pill">↗ Выезд: ${esc(b.checkout)}</span><span class="date-pill">↘ Заезд: ${esc(b.checkin)}</span><div style="margin-top:14px"><button class="btn" onclick="enterCleaning('${b.id}')">${b.done?'Посмотреть отчёт':'Открыть уборку'}</button></div></div>`).join('')||'<div class="cleaner-card">Пока нет уборок. Администратор может добавить бронь в разделе «Заселения».</div>'}<div class="warningbox" style="font-size:12px">Демонстрационный режим: ссылка не защищена паролем, а данные не синхронизируются между телефонами. Для отдельного доступа Аллы потребуется облачный сервер и аккаунт сотрудника.</div>`}
+async function renderCleanerTask(id){let b=state.bookings.find(x=>x.id===id);if(!b)return cleanerHome();const r=getCleaning(b),items=state.products,standard=state.rules[b.a]||{};document.getElementById('view').innerHTML=`<button class="btn light small" onclick="window.currentCleaning=null;render()">← Все уборки</button><div class="cleaner-card"><div class="phasebadge">${b.done?'✓ Завершена':'● Уборка в работе'}</div><h1 style="margin:9px 0">${esc(ap(b.a)?.name||'Квартира')}</h1><span class="date-pill">Выезд: ${esc(b.checkout)}</span><span class="date-pill">Заезд: ${esc(b.checkin)}</span><p class="smalltext">Отметьте состояние до уборки, затем фактический расход и приложите отчёт после уборки.</p></div><div class="cleaner-card"><div class="stephead">1. До уборки</div><div class="field"><label>Замечания / повреждения / чего не хватает</label><textarea ${b.done?'disabled':''} rows="3" placeholder="Например, нет полотенца, пятно на диване" oninput="setCleanNote('${b.id}','before',this.value)">${esc(r.beforeNote||'')}</textarea></div><label style="display:block;margin-bottom:7px;font-weight:650">Фото и видео до уборки</label><input ${b.done?'disabled':''} type="file" accept="image/*,video/*" multiple onchange="addCleanerFiles('${b.id}','before',this.files)"><div class="camerahelp">На телефоне можно снять фото или видео прямо из формы. Файлы остаются на этом устройстве.</div><div id="filesbefore" class="media-row"></div><div id="uploadStatusbefore" class="mediaCount"></div></div><div class="cleaner-card"><div class="stephead">2. Что использовано</div><p class="smalltext">Укажите фактическое количество. Предложены нормы для этой квартиры, но можно их изменить.</p>${items.map(p=>`<div class="qtyrow"><div><strong>${p.emoji} ${esc(p.name)}</strong><div class="meta">${esc(p.unit)} · норма ${Number(standard[p.id]||0)}${zmReusable(p)?' · многоразовое, не списывается':''}</div></div><input aria-label="Количество ${esc(p.name)}" type="number" min="0" step="1" ${b.done?'disabled':''} value="${r.usage?.[p.id]??Number(standard[p.id]||0)}" oninput="setUse('${b.id}','${p.id}',this.value)"></div>`).join('')}</div><div class="cleaner-card"><div class="stephead">3. После уборки</div><div class="field"><label>Комментарий по результату</label><textarea ${b.done?'disabled':''} rows="3" placeholder="Например, готово к заезду" oninput="setCleanNote('${b.id}','after',this.value)">${esc(r.afterNote||'')}</textarea></div><label style="display:block;margin-bottom:7px;font-weight:650">Фото и видео после уборки</label><input ${b.done?'disabled':''} type="file" accept="image/*,video/*" multiple onchange="addCleanerFiles('${b.id}','after',this.files)"><div class="camerahelp">Добавьте фотографии чистой кухни, спальни, ванной и общий вид квартиры.</div><div id="filesafter" class="media-row"></div><div id="uploadStatusafter" class="mediaCount"></div>${b.done?'<div class="notice">Отчёт завершён. Повторное списание заблокировано.</div>':`<button class="btn" style="width:100%;margin-top:17px;padding:15px" onclick="finishCleanerBooking('${b.id}')">✓ Завершить уборку · списать расходники</button>`}</div>`;renderAttachments(id,'before');renderAttachments(id,'after')}
+function finishCleanerBooking(id){const b=state.bookings.find(x=>x.id===id);if(!b||b.done)return;const rec=state.cleaningRecords[id]||{};let usage={};for(let p of state.products)usage[p.id]=Math.max(0,Number(rec.usage?.[p.id]??state.rules[b.a]?.[p.id]??0)||0);let short=state.products.filter(p=>!zmReusable(p)&&usage[p.id]>qty(b.a,p.id));let msg='Завершить уборку и списать расходные материалы? Многоразовые предметы останутся в учёте.';if(short.length)msg+='\nВНИМАНИЕ: недостаток '+short.map(p=>p.name+' ('+qty(b.a,p.id)+' из '+usage[p.id]+')').join(', ')+'. Будет списано только доступное количество.';if(!confirm(msg))return;const doneRec=state.cleaningRecords[id] ||= {};doneRec.usage=usage;doneRec.status='done';doneRec.finishedAt=new Date().toISOString();doneRec.shortages=short.map(p=>p.name);for(const p of state.products){if(usage[p.id]>0&&!zmReusable(p))change(b.a,p.id,-Math.min(qty(b.a,p.id),usage[p.id]),'Уборка (факт)','Бронирование '+(b.reference||id))}b.done=true;save();window.currentCleaning=id;renderCleanerTask(id)}
+function adminCleanings(){const rows=[...state.bookings].sort((a,b)=>b.checkout.localeCompare(a.checkout));document.getElementById('view').innerHTML=`<div class="heading"><h1>Отчёты уборок</h1><div class="toolbar"><button class="btn secondary" onclick="switchMode('cleaner')">🧹 Открыть режим Аллы</button><button class="btn light" onclick="openCleanerShare()">🔗 Ссылка для Аллы</button></div></div><div class="notice">Здесь видны статусы, расход и комментарии. Фото и видео сохраняются в IndexedDB только на текущем устройстве. Это прототип, не общая база сотрудников.</div>${rows.map(b=>{let r=getCleaning(b);return `<div class="cleaner-card"><h2>${esc(ap(b.a)?.name||'Квартира')} · ${esc(b.checkout)}</h2><span class="chip ${b.done?'green':''}">${b.done?'Завершена':'В работе'}</span><p class="smalltext"><b>До:</b> ${esc(r.beforeNote||'—')}<br><b>После:</b> ${esc(r.afterNote||'—')}</p><p class="smalltext"><b>Расход:</b> ${state.products.filter(p=>Number(r.usage?.[p.id]||0)>0).map(p=>esc(p.name)+' × '+r.usage[p.id]).join('; ')||'Пока не внесён'}</p><div class="toolbar"><button class="btn light small" onclick="adminSeeMedia('${b.id}')">📷 Фото/видео</button><button class="btn secondary small" onclick="switchMode('cleaner');enterCleaning('${b.id}')">Открыть уборку</button></div><div id="mediaReport${b.id}"></div></div>`}).join('')||'<div class="cleaner-card">Уборок пока нет</div>'}`}
 async function adminSeeMedia(id){const node=document.getElementById('mediaReport'+id);let a=await listMedia(id);node.innerHTML='<h4>До уборки / после уборки</h4>'+a.map(x=>`<button class="btn light small" style="margin:4px" onclick="showMedia('${x.id}')">${x.phase==='before'?'До':'После'} · ${x.type.startsWith('video')?'🎬':'📷'} ${esc(x.name)}</button>`).join('')||'<p class="smalltext">Нет файлов в этом браузере</p>'}
 render=function(){document.body.classList.toggle('cleaner-mode',cleanerMode);let bar=document.getElementById('modeBar');if(!bar){bar=document.createElement('div');bar.id='modeBar';bar.className='modebar';document.querySelector('.top').appendChild(bar)}bar.innerHTML=cleanerMode?`<button onclick="switchMode('admin')">⚙ Администратор</button>`:`<button onclick="switchMode('cleaner')">🧹 Алла Уборка</button>`;if(cleanerMode){document.getElementById('tabs').innerHTML='';if(window.currentCleaning&&state.bookings.some(b=>b.id===window.currentCleaning))renderCleanerTask(window.currentCleaning);else cleanerHome();return}if(page==='cleanings'){document.getElementById('tabs').innerHTML=[['dashboard','Обзор'],['stock','Остатки'],['rules','Нормы'],['bookings','Заселения'],['cleanings','Отчёты уборок'],['history','История']].map(([p,n])=>`<button class="tab ${p===page?'active':''}" onclick="nav('${p}')">${n}</button>`).join('');adminCleanings();return}originalRender();document.getElementById('tabs').insertAdjacentHTML('beforeend',`<button class="tab" onclick="nav('cleanings')">Отчёты уборок</button>`)};
 // Настройки уведомлений: локальная демонстрация, сообщения никуда не отправляются.
@@ -90,9 +90,9 @@ function instructionCard(note,forCleaner=false,bid=''){
 function ackInstruction(bookingId,noteId){let n=bookingInstructions(bookingId).find(x=>x.id===noteId);if(!n)return;n.readAt=new Date().toISOString();localStorage.setItem(KEY,JSON.stringify(state));render()}
 function deleteInstruction(bid,nid){if(!confirm('Удалить сообщение?'))return;state.instructions[bid]=bookingInstructions(bid).filter(n=>n.id!==nid);save()}
 function editInstruction(bid,nid){openInstructionEditor(bid,nid)}
-function openInstructionEditor(bid,nid){let b=state.bookings.find(x=>x.id===bid);if(!b)return;let n=bookingInstructions(bid).find(x=>x.id===nid);let d=document.getElementById('modal');document.getElementById('modalTitle').textContent=n?'Изменить сообщение':'Новое сообщение для уборщицы';document.getElementById('modalBody').innerHTML=`<form onsubmit="saveInstruction(event,'${bid}','${nid||''}')"><div class="notice">${esc(ap(b.a)?.name||'Квартира')} · уборка ${esc(b.checkout)}<br>Уборщица увидит запись в задании и сможет подтвердить прочтение.</div><div class="field"><label>Заголовок</label><input name="title" maxlength="100" required placeholder="Например: Начать со 2-го этажа" value="${esc(n?.title||'')}"></div><div class="field"><label>Сообщение</label><textarea name="text" rows="5" required placeholder="Начать со второго этажа: гости хотят заехать раньше. Убрать и проверить до 12:00.">${esc(n?.text||'')}</textarea></div><label class="qtyrow"><span><b>🚨 Срочное / важное</b><div class="smalltext">Покажем заметку заметнее в задании</div></span><input type="checkbox" name="urgent" style="width:24px;height:24px" ${n?.urgent?'checked':''}></label><button class="btn" style="width:100%;margin-top:15px">${n?'Сохранить изменения':'Добавить сообщение'}</button></form>`;d.showModal()}
+function openInstructionEditor(bid,nid){let b=state.bookings.find(x=>x.id===bid);if(!b)return;let n=bookingInstructions(bid).find(x=>x.id===nid);let d=document.getElementById('modal');document.getElementById('modalTitle').textContent=n?'Изменить сообщение':'Сообщение от администратора';document.getElementById('modalBody').innerHTML=`<form onsubmit="saveInstruction(event,'${bid}','${nid||''}')"><div class="notice">${esc(ap(b.a)?.name||'Квартира')} · уборка ${esc(b.checkout)}<br>Алла увидит запись в задании и сможет подтвердить прочтение.</div><div class="field"><label>Заголовок</label><input name="title" maxlength="100" required placeholder="Например: Начать со 2-го этажа" value="${esc(n?.title||'')}"></div><div class="field"><label>Сообщение</label><textarea name="text" rows="5" required placeholder="Начать со второго этажа: гости хотят заехать раньше. Убрать и проверить до 12:00.">${esc(n?.text||'')}</textarea></div><label class="qtyrow"><span><b>🚨 Срочное / важное</b><div class="smalltext">Покажем заметку заметнее в задании</div></span><input type="checkbox" name="urgent" style="width:24px;height:24px" ${n?.urgent?'checked':''}></label><button class="btn" style="width:100%;margin-top:15px">${n?'Сохранить изменения':'Добавить сообщение'}</button></form>`;d.showModal()}
 function saveInstruction(ev,bid,nid){ev.preventDefault();let f=ev.target,arr=state.instructions[bid] ||= [];let n=arr.find(x=>x.id===nid);if(n){n.title=f.elements.title.value.trim();n.text=f.elements.text.value.trim();n.urgent=f.elements.urgent.checked;n.readAt=null;n.updatedAt=new Date().toISOString()}else arr.push({id:uid(),title:f.elements.title.value.trim(),text:f.elements.text.value.trim(),urgent:f.elements.urgent.checked,readAt:null,createdAt:new Date().toISOString()});document.getElementById('modal').close();save()}
-function instructionsDashboard(){let rows=[...state.bookings].sort((a,b)=>a.checkout.localeCompare(b.checkout));document.getElementById('view').innerHTML=`<div class="heading"><div><h1>📌 Сообщения уборщицам</h1><p class="smalltext">Пишите требования гостей заранее. Указание сохранится в конкретной уборке, даже если вы добавили его за несколько недель.</p></div></div><div class="notice">Сообщения видны сотруднице при открытии задания. Новые и изменённые записи требуют повторного подтверждения «Прочитала, поняла». В этой демоверсии данные доступны только в текущем браузере; автоматические уведомления на чужие телефоны ещё не отправляются.</div>${rows.length?rows.map(b=>{let notes=bookingInstructions(b.id);return `<div class="cleaner-card"><div class="instr-header"><div><h2 style="margin:0 0 4px">${esc(ap(b.a)?.name||'Квартира')}</h2><div class="meta">Выезд ${esc(b.checkout)} · Заезд ${esc(b.checkin)}${b.reference?' · '+esc(b.reference):''}</div></div><button class="btn small" onclick="openInstructionEditor('${b.id}')">＋ Указание</button></div><div style="margin-top:13px">${notes.length?notes.map(n=>instructionCard(n,false,b.id)).join(''):'<span class="smalltext">Указаний пока нет</span>'}</div></div>`}).join(''):'<div class="panel"><p>Сначала создайте бронирование в разделе «Заселения», чтобы прикрепить к нему инструкцию.</p><button class="btn" onclick="nav(&quot;bookings&quot;)">Перейти к заселениям</button></div>'}`}
+function instructionsDashboard(){let rows=[...state.bookings].sort((a,b)=>a.checkout.localeCompare(b.checkout));document.getElementById('view').innerHTML=`<div class="heading"><div><h1>📌 Сообщения от администратора</h1><p class="smalltext">Пишите требования гостей заранее. Указание сохранится в конкретной уборке, даже если вы добавили его за несколько недель.</p></div></div><div class="notice">Сообщения видны сотруднице при открытии задания. Новые и изменённые записи требуют повторного подтверждения «Прочитала, поняла». В этой демоверсии данные доступны только в текущем браузере; автоматические уведомления на чужие телефоны ещё не отправляются.</div>${rows.length?rows.map(b=>{let notes=bookingInstructions(b.id);return `<div class="cleaner-card"><div class="instr-header"><div><h2 style="margin:0 0 4px">${esc(ap(b.a)?.name||'Квартира')}</h2><div class="meta">Выезд ${esc(b.checkout)} · Заезд ${esc(b.checkin)}${b.reference?' · '+esc(b.reference):''}</div></div><button class="btn small" onclick="openInstructionEditor('${b.id}')">＋ Указание</button></div><div style="margin-top:13px">${notes.length?notes.map(n=>instructionCard(n,false,b.id)).join(''):'<span class="smalltext">Указаний пока нет</span>'}</div></div>`}).join(''):'<div class="panel"><p>Сначала создайте бронирование в разделе «Заселения», чтобы прикрепить к нему инструкцию.</p><button class="btn" onclick="nav(&quot;bookings&quot;)">Перейти к заселениям</button></div>'}`}
 const cleanTaskBeforeInstructions=renderCleanerTask;
 renderCleanerTask=async function(id){await cleanTaskBeforeInstructions(id);let node=document.getElementById('view');const notes=bookingInstructions(id);let cards=node.querySelectorAll('.cleaner-card');if(!cards.length)return;let html=`<div class="cleaner-card" style="border-color:${notes.some(x=>x.urgent)?'#e4a0a0':'#dad6ff'}"><div class="stephead">📌 Сообщения от администратора ${notes.some(x=>!x.readAt)?'<span class="chip" style="background:#ffefef;color:#a33">Новые</span>':''}</div>${notes.length?notes.map(n=>instructionCard(n,true,id)).join(''):'<p class="smalltext">Специальных сообщений нет.</p>'}</div>`;cards[0].insertAdjacentHTML('afterend',html)};
 const cleanerHomeBeforeInstructions=cleanerHome;
@@ -128,7 +128,7 @@ function stayPreviewVoice(){let area=document.getElementById('voiceText');if(!ar
 function stayCommitVoice(){const apartment=document.getElementById('voiceApt')?.value,mode=document.getElementById('voiceMode')?.value;if(!apartment||!stayVoiceLines.length)return;const lines=stayVoiceLines.filter(x=>Number.isInteger(x.n)&&x.n>=0);if(lines.length!==stayVoiceLines.length)return alert('Проверьте количества');if(mode==='take'){const shortages=lines.filter(x=>x.n>qty(apartment,x.id));if(shortages.length&&!confirm('Недостаточно запасов: '+shortages.map(x=>pr(x.id).name+' (есть '+qty(apartment,x.id)+', нужно '+x.n+')').join(', ')+'. Списать до нуля?'))return}if(!confirm('Подтвердить '+(mode==='take'?'списание':mode==='add'?'пополнение':'пересчёт')+' '+lines.map(x=>x.n+' '+pr(x.id).name).join(', ')+'?'))return;for(const x of lines){const d=mode==='set'?x.n-qty(apartment,x.id):mode==='add'?x.n:-x.n;change(apartment,x.id,d,'Голосовой учёт',document.getElementById('voiceText').value.slice(0,120))}save();page='voice';render();alert('Операция сохранена. Остатки обновлены.')}
 function stayStartSpeech(){const sr=window.SpeechRecognition||window.webkitSpeechRecognition,stat=document.getElementById('voiceStatus');if(!sr){stat.textContent='Распознавание речи недоступно в этом браузере. Введите текст или нажимайте иконки.';return}try{const rec=new sr();rec.lang='ru-RU';rec.interimResults=false;rec.maxAlternatives=1;stat.textContent='🎙️ Слушаю…';rec.onresult=e=>{const words=e.results[0][0].transcript;const t=document.getElementById('voiceText');t.value=(t.value?t.value+', ':'')+words;stat.textContent='Распознано: '+words;stayPreviewVoice()};rec.onerror=e=>stat.textContent='Микрофон: '+e.error+'. Можно ввести текст вручную.';rec.onend=()=>{if(stat.textContent==='🎙️ Слушаю…')stat.textContent='Запись остановлена.'};rec.start()}catch(e){stat.textContent='Не удалось включить микрофон. Введите текст.'}}
 const stayOldRender=render;
-render=function(){if(page==='voice'){document.body.classList.toggle('cleaner-mode',cleanerMode);const tabs=document.getElementById('tabs');tabs.innerHTML=cleanerMode?'':[['dashboard','Обзор'],['stock','Остатки'],['bookings','Уборки'],['instructions','Сообщения'],['notifications','Напоминания'],['voice','🎙 Учёт']].map(([p,n])=>`<button class="tab ${p==='voice'?'active':''}" onclick="nav('${p}')">${n}</button>`).join('');stayVoicePage();if(cleanerMode){document.getElementById('view').insertAdjacentHTML('afterbegin',`<button class="btn light small" onclick="page='dashboard';render()">← Мои уборки</button><p class="smalltext">Демонстрация: реальный доступ уборщицы нужно ограничить на сервере.</p>`)}return}stayOldRender();if(!cleanerMode){document.getElementById('tabs')?.insertAdjacentHTML('beforeend',`<button class="tab" onclick="nav('voice')">🎙 Учёт</button>`)}else{const v=document.getElementById('view');if(v&&!v.querySelector('#cleanerVoiceLaunch'))v.insertAdjacentHTML('afterbegin',`<div id="cleanerVoiceLaunch" class="panel"><b>🎙 Учёт расходников</b><p class="smalltext">Голосом или по иконкам можно отметить использованные товары. Подтвердите список перед списанием.</p><button class="btn secondary" onclick="stayOpenCleanerVoice()">🎙 Сказать, что использовано</button></div>`)}
+render=function(){if(page==='voice'){document.body.classList.toggle('cleaner-mode',cleanerMode);const tabs=document.getElementById('tabs');tabs.innerHTML=cleanerMode?'':[['dashboard','Обзор'],['stock','Остатки'],['bookings','Уборки'],['instructions','Сообщения'],['notifications','Напоминания'],['voice','🎙 Учёт']].map(([p,n])=>`<button class="tab ${p==='voice'?'active':''}" onclick="nav('${p}')">${n}</button>`).join('');stayVoicePage();if(cleanerMode){document.getElementById('view').insertAdjacentHTML('afterbegin',`<button class="btn light small" onclick="page='dashboard';render()">← Мои уборки</button><p class="smalltext">Демонстрация: отдельный доступ Аллы нужно ограничить на сервере.</p>`)}return}stayOldRender();if(!cleanerMode){document.getElementById('tabs')?.insertAdjacentHTML('beforeend',`<button class="tab" onclick="nav('voice')">🎙 Учёт</button>`)}else{const v=document.getElementById('view');if(v&&!v.querySelector('#cleanerVoiceLaunch'))v.insertAdjacentHTML('afterbegin',`<div id="cleanerVoiceLaunch" class="panel"><b>🎙 Учёт расходников</b><p class="smalltext">Голосом или по иконкам можно отметить использованные товары. Подтвердите список перед списанием.</p><button class="btn secondary" onclick="stayOpenCleanerVoice()">🎙 Сказать, что использовано</button></div>`)}
 };
 function stayOpenCleanerVoice(){page='voice';render()}
 render();
@@ -155,10 +155,10 @@ function ss3Render(){
  const cats=[...new Set(ss3.items.map(x=>x.cat))];const products=ss3.items.filter(p=>(ss3Category==='all'||p.cat===ss3Category)&&(!ss3Search||`${p.name} ${p.cat}`.toLowerCase().includes(ss3Search.toLowerCase())));
  const sum=p=>ss3.items.reduce((a,x)=>a+(x[p]||0),0);
  const unknown=ss3.items.filter(p=>p.warehouse===null).length;
- document.getElementById('view').innerHTML=`<div class="heading"><div><h1>📦 Склад и 3-й этаж</h1><p class="smalltext">Фото товаров · перемещения уборщицы · остатки · комплекты на замену · список покупок</p></div><button class="btn secondary small" onclick="ss3Export()">⬇ Копия</button></div>
+ document.getElementById('view').innerHTML=`<div class="heading"><div><h1>📦 Склад и 3-й этаж</h1><p class="smalltext">Фото товаров · перемещения Аллы · остатки · комплекты на замену · список покупок</p></div><button class="btn secondary small" onclick="ss3Export()">⬇ Копия</button></div>
  <div class="ss-role">⚠️ Это рабочая демоверсия на этом устройстве: фотографии и операции сохраняются в текущем браузере. Между телефонами сотрудников данные НЕ синхронизируются, пока не подключена общая база и авторизация.</div>
  <div class="ss-layout"><div class="ss-box"><span class="ss-muted">Свободный запас · 3 этаж</span><b>${ss3Fmt(sum('floor'))}</b><span class="ss-muted">Смешанные единицы измерения</span></div><div class="ss-box"><span class="ss-muted">У гостей / используется</span><b>${ss3Fmt(sum('guest'))}</b></div><div class="ss-box"><span class="ss-muted">Нужно купить</span><b>${ss3Shopping().length}</b><span class="ss-muted">Позиций ниже минимума</span></div><div class="ss-box"><span class="ss-muted">Не проверен остаток склада</span><b>${unknown}</b><span class="ss-muted">У этих позиций пока нет числа</span></div></div>
- <div class="ss-bar"><button class="btn" onclick="ss3OpenReceipt()">📦📷 Приход товара</button><button class="btn secondary" onclick="ss3OpenTransfer()">📸 Уборщица взяла со склада</button><button class="btn secondary" onclick="ss3OpenStock()">🔢 Пересчитать склад</button></div>
+ <div class="ss-bar"><button class="btn" onclick="ss3OpenReceipt()">📦📷 Приход товара</button><button class="btn secondary" onclick="ss3OpenTransfer()">📸 Алла взяла со склада</button><button class="btn secondary" onclick="ss3OpenStock()">🔢 Пересчитать склад</button></div>
  <div class="ss-bar"><button class="ss-smallbtn" onclick="ss3Focus='inventory';ss3Render()">Все товары</button><button class="ss-smallbtn" onclick="ss3Focus='kits';ss3Render()">🛏️ Комплекты</button><button class="ss-smallbtn" onclick="ss3Focus='buy';ss3Render()">🛒 Купить (${ss3Shopping().length})</button><button class="ss-smallbtn" onclick="ss3Focus='history';ss3Render()">📷 История (${ss3.moves.length})</button></div>
  ${ss3Focus==='kits'?ss3Kits():ss3Focus==='buy'?ss3Buy():ss3Focus==='history'?ss3History():`<div class="ss-bar"><input type="search" aria-label="Поиск товара" placeholder="🔎 Поиск товара" value="${ss3H(ss3Search)}" oninput="ss3Search=this.value;ss3RenderFocus()"><select aria-label="Категория" onchange="ss3Category=this.value;ss3Render()"><option value="all">Все категории</option>${cats.map(c=>`<option value="${ss3H(c)}" ${ss3Category===c?'selected':''}>${ss3H(c)}</option>`).join('')}</select></div><div id="ss3products">${ss3Cards(products)}</div>`}
  <div class="ss-role">Правило учёта: «у гостей» не является свободным запасом; при перемещении со склада свободный запас 3-го этажа увеличивается, остаток общего склада уменьшается. Неизвестный складской остаток отображается как «—», а не как ноль.</div>`;
@@ -171,7 +171,7 @@ function ss3History(){return `<div class="panel"><h2>📷 Перемещения
 function ss3FormSelect(id){return `<select id="ss3pid" onchange="ss3PhotoInForm()">${ss3.items.map(p=>`<option value="${p.id}" ${p.id===id?'selected':''}>${ss3H(p.name)}</option>`).join('')}</select>`}
 function ss3Dialog(title,content){const d=document.getElementById('modal');document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=content;d.showModal();ss3PhotoInForm()}
 function ss3PhotoInForm(){const p=ss3Item(document.getElementById('ss3pid')?.value);const b=document.getElementById('ss3current');if(b&&p)b.innerHTML=`<div class="ss-muted">Склад: ${ss3Fmt(p.warehouse)} ${ss3H(p.unit)} · 3 этаж свободно: ${ss3Fmt(p.floor)} · у гостей: ${ss3Fmt(p.guest)}</div>`}
-function ss3OpenTransfer(id){ss3PendingPhoto=null;ss3Dialog('📸 Уборщица взяла со склада',`<form onsubmit="ss3Transfer(event)"><div class="field"><label>Товар</label>${ss3FormSelect(id)}</div><div id="ss3current"></div><div class="field"><label>Сколько забрала (штук / упаковок)</label><input id="ss3n" type="number" min="1" step="1" required placeholder="Количество"></div><div class="field"><label>Кто забрал?</label><input id="ss3by" value="Алла Уборка" required></div><div class="field"><label>Фото забранного товара (обязательно)</label><input id="ss3file" type="file" accept="image/*" capture="environment" required onchange="ss3LoadImage(event)"><img id="ss3preview" class="ss-photo-preview" style="display:none"></div><div class="field"><label>Комментарий</label><input id="ss3note" placeholder="Например, пополнение 3-го этажа"></div><button class="btn" style="width:100%" type="submit">Подтвердить перемещение</button></form>`)}
+function ss3OpenTransfer(id){ss3PendingPhoto=null;ss3Dialog('📸 Алла взяла со склада',`<form onsubmit="ss3Transfer(event)"><div class="field"><label>Товар</label>${ss3FormSelect(id)}</div><div id="ss3current"></div><div class="field"><label>Сколько забрала (штук / упаковок)</label><input id="ss3n" type="number" min="1" step="1" required placeholder="Количество"></div><div class="field"><label>Кто забрал?</label><input id="ss3by" value="Алла Уборка" required></div><div class="field"><label>Фото забранного товара (обязательно)</label><input id="ss3file" type="file" accept="image/*" capture="environment" required onchange="ss3LoadImage(event)"><img id="ss3preview" class="ss-photo-preview" style="display:none"></div><div class="field"><label>Комментарий</label><input id="ss3note" placeholder="Например, пополнение 3-го этажа"></div><button class="btn" style="width:100%" type="submit">Подтвердить перемещение</button></form>`)}
 function ss3OpenStock(id){ss3PendingPhoto=null;ss3Dialog('🔢 Проверить склад',`<form onsubmit="ss3SetStock(event)"><div class="field"><label>Товар</label>${ss3FormSelect(id)}</div><div id="ss3current"></div><div class="field"><label>Фактический остаток на общем складе</label><input id="ss3n" type="number" min="0" step="1" required></div><div class="field"><label>Фото полки (необязательно)</label><input type="file" accept="image/*" capture="environment" onchange="ss3LoadImage(event)"><img id="ss3preview" class="ss-photo-preview" style="display:none"></div><button class="btn" style="width:100%">Сохранить фактический остаток</button></form>`)}
 function ss3Edit(id){const p=ss3Item(id);ss3PendingPhoto=null;ss3Dialog('⚙️ Настроить товар',`<form onsubmit="ss3SaveEdit(event,'${id}')"><b>${ss3H(p.name)}</b><div class="field"><label>Минимум на общем складе (для закупки)</label><input id="ss3min" type="number" min="0" step="1" value="${p.min}" required></div><div class="field"><label>Фото товара для каталога</label><input type="file" accept="image/*" capture="environment" onchange="ss3LoadImage(event)"><img id="ss3preview" class="ss-photo-preview" style="display:${p.photo?'block':'none'}" ${p.photo?'src="'+p.photo+'"':''}></div><button class="btn" style="width:100%">Сохранить</button></form>`)}
 async function ss3LoadImage(e){const f=e.target.files[0];if(!f){ss3PendingPhoto=null;return}try{const img=new Image(),u=URL.createObjectURL(f);await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=u});const ratio=Math.min(1,600/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*ratio);c.height=Math.round(img.height*ratio);c.getContext('2d').drawImage(img,0,0,c.width,c.height);ss3PendingPhoto=c.toDataURL('image/jpeg',0.54);URL.revokeObjectURL(u);const p=document.getElementById('ss3preview');p.src=ss3PendingPhoto;p.style.display='block'}catch(err){alert('Не удалось прочитать фото');ss3PendingPhoto=null}}
@@ -201,7 +201,7 @@ return `<div class="panel"><h2>🛏️ Одна полная замена — о
 <div class="tablewrap"><table class="ss-table"><thead><tr><th>Предмет</th><th>На 1 замену</th><th>Свободно</th><th>Хватит на замен</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${ss3H(r.label)}</td><td><b>${r.need}</b></td><td>${r.available==='?'?'Не уточнено':ss3Fmt(r.available)}</td><td><b>${r.sets===null?'—':r.sets}</b></td></tr>`).join('')}</tbody></table></div>
 <div class="ss-role">У вас записано 14 наволочек всего, из них 2 уже у гостей. Сейчас не указано, сколько из 12 свободных маленького и большого размера. Поэтому общее число полных комплектов пока не подтверждено. Полотенца белые махровые (4 шт.) и большие белые с узором (2 шт.) пока назначены как маленькие и большие; проверьте соответствие.</div>
 <form onsubmit="ss3UpdateKit(event)" class="cols" style="align-items:end"><div class="field"><label>Свободные маленькие наволочки (из 12)</label><input id="ss3smallcase" type="number" min="0" step="1" placeholder="Не уточнено" value="${ss3.kitSizes.smallcase??''}"></div><div class="field"><label>Свободные большие наволочки (из 12)</label><input id="ss3bigcase" type="number" min="0" step="1" placeholder="Не уточнено" value="${ss3.kitSizes.bigcase??''}"></div><button type="submit" class="btn">Сохранить размеры наволочек</button></form>
-<p class="smalltext">По мере того как уборщица будет вносить перемещения и вы будете отмечать фактическое использование, расчёт пересчитается автоматически на этом устройстве.</p></div>`}
+<p class="smalltext">По мере того как Алла будет вносить перемещения и вы будете отмечать фактическое использование, расчёт пересчитается автоматически на этом устройстве.</p></div>`}
 function ss3UpdateKit(e){e.preventDefault();const s=document.getElementById('ss3smallcase').value,b=document.getElementById('ss3bigcase').value;const small=s===''?null:Number(s),big=b===''?null:Number(b);if([small,big].some(v=>v!==null&&(!Number.isInteger(v)||v<0)))return alert('Введите целые неотрицательные количества');const p=ss3Item('i2');if(small!==null&&big!==null&&small+big>p.floor)return alert('Сумма наволочек больше свободного остатка: '+p.floor);ss3.kitSizes={smallcase:small,bigcase:big};ss3Save()}
 
 
@@ -253,7 +253,7 @@ function stayTomorrowPage(){
  const datePretty=new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long'}).format(new Date(date+'T12:00:00'));
  const rows=apts.map(a=>{const ins=bookings.filter(b=>b.a===a.id&&b.checkin===date);const outs=bookings.filter(b=>b.a===a.id&&b.checkout===date);const hasCheckin=ins.length>0;
  return `<section class="tomorrow-room ${hasCheckin?'has-checkin':'no-checkin'}"><h3>🏠 ${esc(a.name)}</h3><div class="room-state">${hasCheckin?'🟢 Есть заселение':'⬜ Нет заселения'}</div><div style="font-size:14px;line-height:1.8">${outs.length?'🧹 Выезд завтра · '+outs.length:'Выезд: —'}<br>${hasCheckin?'🔑 Заезд завтра · '+ins.length:'Заезд: —'}</div>${outs.map(b=>`<button class="btn small secondary" style="margin-top:10px" onclick="enterCleaning('${b.id}')">Открыть уборку</button>`).join('')}</section>`}).join('');
- document.getElementById('view').innerHTML=`<div class="heading"><div><h1>🧹 Завтра · ${esc(datePretty)}</h1><p class="smalltext">Квартиры и ближайшие смены гостей</p></div></div><div class="tomorrow-top"><b>Календарь уборщицы</b><div class="tomorrow-legend"><span><i class="tomorrow-square" style="background:#b6efcb;border-color:#26a568"></i> Зелёное — заезд завтра</span><span><i class="tomorrow-square" style="background:#fff"></i> Пустое — нет заезда</span></div><p class="smalltext" style="margin-top:10px">Уборка привязана к выезду. Если завтра есть выезд, но нет нового заезда, окошко останется белым, а уборка всё равно будет указана.</p></div>${!STAY_SMOO_SYNC?`<div class="warningbox">⚠️ <b>График пока ручной.</b> Показаны только бронирования, вручную внесённые или импортированные на этом устройстве. Данные Smoobu доступны в разделе «Заселения», но ещё не создают задания автоматически. Пустая карточка НЕ означает, что квартира свободна.</div>`:''}<div class="tomorrow-grid">${rows||'<div class="panel">Квартиры пока не добавлены.</div>'}</div><p class="smalltext">Для реальных уведомлений в Telegram и работы с другого телефона понадобится облачная синхронизация. Напоминания пока не отправляются.</p>`;
+ document.getElementById('view').innerHTML=`<div class="heading"><div><h1>🧹 Завтра · ${esc(datePretty)}</h1><p class="smalltext">Квартиры и ближайшие смены гостей</p></div></div><div class="tomorrow-top"><b>Календарь уборок</b><div class="tomorrow-legend"><span><i class="tomorrow-square" style="background:#b6efcb;border-color:#26a568"></i> Зелёное — заезд завтра</span><span><i class="tomorrow-square" style="background:#fff"></i> Пустое — нет заезда</span></div><p class="smalltext" style="margin-top:10px">Уборка привязана к выезду. Если завтра есть выезд, но нет нового заезда, окошко останется белым, а уборка всё равно будет указана.</p></div>${!STAY_SMOO_SYNC?`<div class="warningbox">⚠️ <b>График пока ручной.</b> Показаны только бронирования, вручную внесённые или импортированные на этом устройстве. Данные Smoobu доступны в разделе «Заселения», но ещё не создают задания автоматически. Пустая карточка НЕ означает, что квартира свободна.</div>`:''}<div class="tomorrow-grid">${rows||'<div class="panel">Квартиры пока не добавлены.</div>'}</div><p class="smalltext">Для реальных уведомлений в Telegram и работы с другого телефона понадобится облачная синхронизация. Напоминания пока не отправляются.</p>`;
 }
 const stayPrevRenderTomorrow=render;
 render=function(){
@@ -280,11 +280,11 @@ function stayToggleBoth(id){
 }
 function stayAvailable(b){return stayBookingActive(b)&&stayPolicy(b.id).visible!==false}
 function stayReminderAvailable(b){return stayAvailable(b)&&stayPolicy(b.id).reminders!==false}
-function stayControls(b){const pol=stayPolicy(b.id);return `<section class="cleaner-control"><b>🧹 ${esc(ap(b.a)?.name||'Квартира')}</b><div class="muted-status">Выезд: ${esc(b.checkout)} · ID ${esc(b.id)}</div><button type="button" class="stay-both-btn ${pol.visible&&pol.reminders?'stay-both-off':'stay-both-on'}" onclick="stayToggleBoth('${b.id}')">${pol.visible&&pol.reminders?'⛔ Отключить всё':'✅ Включить всё'} <small>(${pol.visible&&pol.reminders?'скрыть уборку и выключить напоминания':'показать уборку и включить напоминания'})</small></button><label><span>Показывать уборщице <small class="muted-status">(видимость задания)</small></span><input type="checkbox" ${pol.visible?'checked':''} onchange="stayChangePolicy('${b.id}','visible',this.checked)"></label><label><span>Отправлять напоминания <small class="muted-status">(вечером и утром после подключения Telegram)</small></span><input type="checkbox" ${pol.reminders?'checked':''} ${!pol.visible?'disabled':''} onchange="stayChangePolicy('${b.id}','reminders',this.checked)"></label>${!pol.visible?'<div class="muted-status">🔒 Задание скрыто в деморежиме. Уборщица не получает напоминаний.</div>':!pol.reminders?'<div class="muted-status">🔕 Задание видно, напоминания отключены.</div>':'<div class="muted-status">🔔 Задание видно, напоминания разрешены, но автоматическая отправка пока не настроена.</div>'}</section>`}
+function stayControls(b){const pol=stayPolicy(b.id);return `<section class="cleaner-control"><b>🧹 ${esc(ap(b.a)?.name||'Квартира')}</b><div class="muted-status">Выезд: ${esc(b.checkout)} · ID ${esc(b.id)}</div><button type="button" class="stay-both-btn ${pol.visible&&pol.reminders?'stay-both-off':'stay-both-on'}" onclick="stayToggleBoth('${b.id}')">${pol.visible&&pol.reminders?'⛔ Отключить всё':'✅ Включить всё'} <small>(${pol.visible&&pol.reminders?'скрыть уборку и выключить напоминания':'показать уборку и включить напоминания'})</small></button><label><span>Показывать Алле <small class="muted-status">(видимость задания)</small></span><input type="checkbox" ${pol.visible?'checked':''} onchange="stayChangePolicy('${b.id}','visible',this.checked)"></label><label><span>Отправлять напоминания <small class="muted-status">(вечером и утром после подключения Telegram)</small></span><input type="checkbox" ${pol.reminders?'checked':''} ${!pol.visible?'disabled':''} onchange="stayChangePolicy('${b.id}','reminders',this.checked)"></label>${!pol.visible?'<div class="muted-status">🔒 Задание скрыто в деморежиме. Алла не получает напоминаний.</div>':!pol.reminders?'<div class="muted-status">🔕 Задание видно, напоминания отключены.</div>':'<div class="muted-status">🔔 Задание видно, напоминания разрешены, но автоматическая отправка пока не настроена.</div>'}</section>`}
 const stayPreviousTomorrow=stayTomorrowPage;
 stayTomorrowPage=function(){stayPreviousTomorrow();const date=stayLocalISO(1),bookings=(state.bookings||[]).filter(stayBookingActive),rows=(state.apartments||[]).map(a=>{const ins=bookings.filter(b=>b.a===a.id&&b.checkin===date&&stayAvailable(b));const outs=bookings.filter(b=>b.a===a.id&&b.checkout===date&&stayAvailable(b));const hasCheckin=ins.length>0;return `<section class="tomorrow-room ${hasCheckin?'has-checkin':'no-checkin'}"><h3>🏠 ${esc(a.name)}</h3><div class="room-state">${hasCheckin?'🟢 Есть заселение':'⬜ Нет заселения'}</div><div style="font-size:14px;line-height:1.8">${outs.length?'🧹 Видимых уборок · '+outs.length:'Уборка: —'}<br>${hasCheckin?'🔑 Заезд · '+ins.length:'Заезд: —'}</div>${outs.map(b=>`<button class="btn small secondary" onclick="enterCleaning('${b.id}')">Открыть уборку</button>`).join('')}</section>`}).join('');
  const grid=document.querySelector('.tomorrow-grid');if(grid)grid.innerHTML=rows||'<div class="panel">Нет квартир.</div>';
- if(!cleanerMode){const list=bookings.filter(b=>b.checkout>=stayLocalISO(0)).sort((a,b)=>a.checkout.localeCompare(b.checkout));document.getElementById('view').insertAdjacentHTML('beforeend',`<div class="panel"><h2>⚙ Управление заданиями уборщицы</h2><p class="smalltext">Можно отдельно скрыть задание или оставить его видимым без напоминаний. Изменения сохраняются только в этом браузере.</p>${list.length?list.map(stayControls).join(''):'Нет будущих уборок.'}</div>`)}
+ if(!cleanerMode){const list=bookings.filter(b=>b.checkout>=stayLocalISO(0)).sort((a,b)=>a.checkout.localeCompare(b.checkout));document.getElementById('view').insertAdjacentHTML('beforeend',`<div class="panel"><h2>⚙ Управление заданиями Аллы</h2><p class="smalltext">Можно отдельно скрыть задание или оставить его видимым без напоминаний. Изменения сохраняются только в этом браузере.</p>${list.length?list.map(stayControls).join(''):'Нет будущих уборок.'}</div>`)}
 };
 const stayOriginalCleanerHome=cleanerHome;
 cleanerHome=function(){stayOriginalCleanerHome();const rows=[...state.bookings].filter(stayAvailable).sort((a,b)=>a.checkout.localeCompare(b.checkout));const v=document.getElementById('view');if(!v)return;v.querySelectorAll('.cleaner-card').forEach(e=>e.remove());const warn=v.querySelector('.warningbox');const cards=rows.map(b=>`<div class="cleaner-card"><div class="phasebadge">${b.done?'✓ Уборка выполнена':'● Ожидает уборки'}</div><h2 style="margin:8px 0">${esc(ap(b.a)?.name||'Квартира')}</h2><span class="date-pill">↗ Выезд: ${esc(b.checkout)}</span><span class="date-pill">↘ Заезд: ${esc(b.checkin)}</span><div style="margin-top:14px"><button class="btn" onclick="enterCleaning('${b.id}')">Открыть уборку</button></div></div>`).join('')||'<div class="cleaner-card">Нет доступных уборок.</div>';if(warn)warn.insertAdjacentHTML('beforebegin',cards);else v.insertAdjacentHTML('beforeend',cards)};
@@ -323,7 +323,7 @@ finishCleanerBooking=function(id){const b=state.bookings.find(x=>x.id===id);if(!
 const allaBeforeAdminCleanings=adminCleanings;
 adminCleanings=function(){allaBeforeAdminCleanings();const v=document.getElementById('view');if(!v)return;const booked=state.bookings.filter(b=>b.done).map(b=>({a:b.a,date:b.checkout,...(state.cleaningRecords[b.id]||{})})).filter(r=>r.minutes!=null);const manual=state.manualCleanings||[];let rows=[...booked,...manual].sort((a,b)=>String(b.date).localeCompare(String(a.date)));v.insertAdjacentHTML('afterbegin',`<div class="alla-card"><h2>⏱ Алла Уборка · Время уборок</h2>${rows.length?rows.map(r=>`<div style="padding:10px 0;border-bottom:1px solid #eee"><b>${esc(ap(r.a)?.name||'Квартира')}</b> · ${esc(r.date||'')}<div class="smalltext">Алла Уборка · ${esc(r.started)}–${esc(r.ended)} · <b>${allaReadable(r.minutes)}</b></div></div>`).join(''):'<p class="smalltext">Завершённых уборок с указанным временем пока нет.</p>'}</div>`)};
 const allaBeforeRender=render;
-render=function(){allaBeforeRender();const btn=document.querySelector('#modeBar button');if(btn&&btn.textContent.includes('Уборщица'))btn.textContent='🧹 Алла Уборка'};
+render=function(){allaBeforeRender();const btn=document.querySelector('#modeBar button');if(btn&&btn.textContent.includes('Алла Уборка'))btn.textContent='🧹 Алла Уборка'};
 render();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4"></script>
@@ -342,6 +342,9 @@ render();
   ]);
   let client, loggedIn=false, loading=false, records=[], lastLoaded=null, problem='', epoch=0;
   let timer=null;
+  window.zmSharedRpc=async(action,args={})=>{if(!loggedIn||!client)throw Error('Сначала войдите');const name=action==='get'?'zentrum_get_shared_v1':action==='put'?'zentrum_put_shared_v1':null;if(!name)throw Error('Недопустимый запрос');const run=epoch;const {data,error}=await client.rpc(name,args);if(run!==epoch||!loggedIn)throw Error('Сеанс завершён');if(error)throw Error(error.code==='PGRST202'?'Сначала выполните SQL подключения общей базы в Supabase.':error.message||'Ошибка подключения общей базы.');return data;};
+  window.zmReservationFeed=()=>({loaded:loggedIn&&Boolean(lastLoaded),loading:Boolean(loading),error:problem,at:lastLoaded?.toISOString()||null,records:loggedIn?records.map(r=>({...r,zmDisplayStatus:statusOf(r).text})):[]});
+
   // Telegram identity is never trusted until the Edge Function validates initData.
   let telegramMode=false, telegramInit='', telegramLinkAllowed=false, telegramBusy=false;
   const TELEGRAM_ERRORS = {
@@ -382,13 +385,13 @@ render();
     const panel=$('zmCloudPanel'); if(!panel||!loggedIn)return;
     const rows=records.map(r=>{
       const st=statusOf(r);
-      return '<tr><td><b>'+esc(apartmentNames[r.apartment_id]||'—')+'</b><div class="meta">Smoobu #'+esc(r.smoobu_id)+'</div></td><td>'+formatDate(r.arrival)+'</td><td>'+formatDate(r.departure)+'</td><td>'+esc(r.guests??'—')+'</td><td><span class="chip '+st.cls+'">'+esc(st.text)+'</span></td></tr>';
+      return '<tr><td><b>'+esc(apartmentNames[r.apartment_id]||'—')+'</b><div class="meta">Smoobu #'+esc(r.smoobu_id)+'</div></td><td>'+formatDate(r.arrival)+'</td><td>'+formatDate(r.departure)+'</td><td>'+esc(r.guests??'—')+'</td><td><span class="chip '+st.cls+'">'+esc(st.text)+'</span></td><td><button class="btn light small" type="button" data-smoobu-time="'+esc(r.smoobu_id)+'">🕒 Время</button></td></tr>';
     }).join('');
     panel.innerHTML='<div class="heading"><h2>Бронирования Smoobu</h2><span class="chip '+(lastLoaded&&!problem?'green':'')+'">'+(loading?'Обновление…':problem?'Ошибка загрузки':lastLoaded?'Только просмотр':'Ожидание')+'</span></div>'
-      +'<div class="zm-cloud-note">Данные из Supabase для двух квартир Zentrum. Обработка отмен и полнота синхронизации ещё проверяются. Записи ниже не списывают запасы и не создают задания уборки.</div>'
+      +'<div class="zm-cloud-note">Данные Smoobu для двух квартир. Предложения уборок появляются в графике; подтверждение создаёт задание на этом устройстве. Блокировки и неоднозначные записи проверяйте перед подтверждением.</div>'
       +(problem?'<div class="notice" role="alert">'+esc(problem)+(lastLoaded?' Показан последний успешный результат.':'')+'</div>':'')
-      +'<div class="tablewrap"><table class="zm-cloud-table"><thead><tr><th>Квартира</th><th>Заезд</th><th>Выезд</th><th>Гостей</th><th>Статус</th></tr></thead><tbody>'
-      +(rows||'<tr><td colspan="5" class="empty">'+(loading?'Загружаем…':problem?'Нет доступных данных':lastLoaded?'Нет записей в базе':'Ожидание подключения')+'</td></tr>')+'</tbody></table></div>'
+      +'<div class="tablewrap"><table class="zm-cloud-table"><thead><tr><th>Квартира</th><th>Заезд</th><th>Выезд</th><th>Гостей</th><th>Статус</th><th>Время</th></tr></thead><tbody>'
+      +(rows||'<tr><td colspan="6" class="empty">'+(loading?'Загружаем…':problem?'Нет доступных данных':lastLoaded?'Нет записей в базе':'Ожидание подключения')+'</td></tr>')+'</tbody></table></div>'
       +(lastLoaded?'<div class="smalltext" style="margin-top:9px">Последняя загрузка из базы: '+esc(lastLoaded.toLocaleString('ru-RU'))+'</div>':'');
   }
   render=function(){
@@ -465,6 +468,7 @@ render();
     $('zmPassword').value='';$('zmLoginMessage').textContent=message;
     if($('modal').open)$('modal').close();
     if($('zmLayoutDialog')?.open)$('zmLayoutDialog').close();
+    if($('zmMediaDialog')?.open)$('zmMediaDialog').close();
     $('view').innerHTML='';$('tabs').innerHTML='';
     syncLoginUi();
   }
@@ -474,7 +478,7 @@ render();
     const url=new URL(location.href);url.searchParams.delete('role');history.replaceState(null,'',url);
     $('zmLogin').hidden=true;$('zmSession').hidden=false;document.body.classList.remove('zm-locked');
     $('zmPassword').value='';$('zmAuthLabel').textContent=telegramMode?'Администратор · Telegram':'Администратор';render();updateCloudStatus();
-    void loadBookings();
+    void loadBookings();window.zmSharedOnLogin?.();
     timer=setInterval(()=>{if(!document.hidden)void loadBookings()},60000);
   }
   async function verifiedUser(expectedId){
@@ -504,7 +508,7 @@ render();
       }
       records=gathered;lastLoaded=new Date();
     }catch(error){if(run===epoch&&loggedIn)problem=error.message||'Ошибка подключения.';}
-    finally{if(run===epoch&&loggedIn){loading=false;updateCloudStatus();paintCloud();}}
+    finally{if(run===epoch&&loggedIn){loading=false;updateCloudStatus();paintCloud();window.zmScheduleChanged?.();}}
   }
   async function boot(){
     const mini=window.Telegram?.WebApp;
@@ -608,7 +612,7 @@ render();
   <div class="modalhead"><h2 id="zmLayoutTitle" style="margin:0">Настроить порядок</h2><button class="x" type="button" id="zmLayoutClose" aria-label="Закрыть">×</button></div>
   <div id="zmLayoutBody">
     <p class="smalltext" style="margin:0 0 15px">Перетащите за ручку ⠿ или нажмите стрелку, чтобы переместить раздел. Настройки сохраняются на этом устройстве.</p>
-    <h3>Верхнее меню</h3><div id="zmMenuOrder" class="zm-order-list" aria-label="Порядок разделов"></div>
+    <h3>Быстрые кнопки сверху</h3><div class="cols" id="zmShortcutSettings"><div class="field"><label for="zmQuick1">Кнопка 1</label><select id="zmQuick1"></select></div><div class="field"><label for="zmQuick2">Кнопка 2</label><select id="zmQuick2"></select></div></div><h3>Верхнее меню</h3><div id="zmMenuOrder" class="zm-order-list" aria-label="Порядок разделов"></div>
     <h3>Блоки на главной странице</h3><div id="zmHomeOrder" class="zm-order-list" aria-label="Порядок блоков"></div>
     <div id="zmLayoutStatus" class="smalltext" role="status" aria-live="polite"></div>
   </div>
@@ -630,7 +634,9 @@ render();
     ['cleaning','🧹 Уборки'],['metrics','Показатели склада'],['apartments','Квартиры'],
     ['refill','Нужно пополнить'],['quick','Быстрые действия']
   ];
-  const defaultOrder={menu:menus.map(x=>x[0]),home:homes.map(x=>x[0])};
+  const shortcuts=[['quick','＋ Приход'],['alla','🧹 Алла Уборка'],['photo','📷 По фото'],...menus];
+  const defaultOrder={menu:menus.map(x=>x[0]),home:homes.map(x=>x[0]),shortcuts:['quick','alla']};
+  function normalizeShortcuts(v){const ids=shortcuts.map(x=>x[0]);const a=Array.isArray(v)?v.filter(x=>ids.includes(x)):[];return [a[0]||'quick',a[1]||'alla'];}
   const get=id=>document.getElementById(id);
   const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};
   function normalize(value, defaults){
@@ -641,9 +647,9 @@ render();
   }
   function loadOrder(){
     let saved={};try{saved=JSON.parse(localStorage.getItem(STORAGE)||'{}')||{};}catch{}
-    return {menu:normalize(saved.menu,defaultOrder.menu),home:normalize(saved.home,defaultOrder.home)};
+    return {menu:normalize(saved.menu,defaultOrder.menu),home:normalize(saved.home,defaultOrder.home),shortcuts:normalizeShortcuts(saved.shortcuts)};
   }
-  let layout=loadOrder(), draft=null, drag=null;
+  let layout=loadOrder(), draft=null, drag=null, directMode=false, screenDrag=null;
   function canCustomize(){return !document.body.classList.contains('zm-locked')&&!cleanerMode;}
   function applyMenu(scroll=0){
     if(!canCustomize())return;
@@ -653,7 +659,7 @@ render();
     for(const id of layout.menu){
       const button=el('button','tab'+(id===page?' active':''),names[id]);button.type='button';
       if(id===page)button.setAttribute('aria-current','page');
-      button.dataset.module=id;button.addEventListener('click',()=>nav(id));navNode.append(button);
+      button.dataset.module=id;button.addEventListener('click',()=>{if(!directMode)nav(id)});if(directMode){button.textContent='⠿ '+names[id];button.addEventListener('pointerdown',e=>startScreenDrag(e,'menu',button,navNode));}navNode.append(button);
     }
     navNode.scrollLeft=scroll;
     const current=navNode.querySelector('[aria-current="page"]');
@@ -664,6 +670,7 @@ render();
     }
   }
   function makeCleaningCard(){
+    if(window.zmScheduleCard)return window.zmScheduleCard();
     const node=el('section','panel zm-cleaning-first');
     const pending=(state.bookings||[]).filter(b=>!b.done&&stayAvailable(b)&&scopeApts().some(a=>a.id===b.a));
     node.innerHTML='<div class="heading" style="margin-bottom:8px"><h2 style="margin:0">🧹 Уборки</h2><span class="chip">Ручной график</span></div>'
@@ -690,7 +697,7 @@ render();
     if(cleaningMetric)grid.prepend(cleaningMetric);
     const modules={cleaning:makeCleaningCard(),metrics:grid,apartments:apt,refill,quick};
     const stack=el('div','zm-dashboard-modules');stack.id='zmDashboardModules';
-    for(const id of layout.home){modules[id].dataset.homeModule=id;stack.append(modules[id]);}
+    for(const id of layout.home){const node=modules[id];node.dataset.homeModule=id;stack.append(node);if(directMode){const handle=el('button','zm-screen-handle','⠿ '+Object.fromEntries(homes)[id]);handle.type='button';handle.setAttribute('aria-label','Перетащить '+Object.fromEntries(homes)[id]);handle.addEventListener('pointerdown',e=>startScreenDrag(e,'home',node,stack));node.prepend(handle);}}
     two.remove();view.append(stack);
   }
   function moveDescriptions(){
@@ -708,9 +715,12 @@ render();
   }
   function syncView(scroll=0){
     const open=get('zmLayoutOpen');if(open)open.hidden=!canCustomize();
+    const direct=get('zmDirectLayout');if(direct)direct.hidden=!canCustomize();
+    if(!canCustomize())directMode=false;
+    document.body.classList.toggle('zm-screen-edit',directMode);
     if(document.body.classList.contains('zm-locked'))return;
     moveDescriptions();
-    if(canCustomize()){applyMenu(scroll);applyHome();}
+    if(canCustomize()){applyMenu(scroll);applyHome();applyShortcuts();if(direct)direct.textContent=directMode?'✓ Готово':'⠿ Переставить блоки';}
   }
   function groupConfig(group){return group==='menu'?{list:get('zmMenuOrder'),labels:Object.fromEntries(menus)}:{list:get('zmHomeOrder'),labels:Object.fromEntries(homes)};}
   function commitRows(group){
@@ -777,28 +787,660 @@ render();
   }
   function openSettings(){
     if(!canCustomize())return;
-    draft={menu:[...layout.menu],home:[...layout.home]};drawGroup('menu');drawGroup('home');
+    draft={menu:[...layout.menu],home:[...layout.home],shortcuts:[...layout.shortcuts]};drawGroup('menu');drawGroup('home');drawShortcuts();
     get('zmLayoutStatus').textContent='';
     if(!get('zmLayoutDialog').open)get('zmLayoutDialog').showModal();
   }
+  function applyShortcuts(){
+    const bar=get('modeBar');if(!bar||!canCustomize())return;
+    const names=Object.fromEntries(shortcuts);bar.replaceChildren();
+    for(const id of layout.shortcuts){
+      const b=el('button','zm-shortcut',names[id]);b.type='button';
+      b.addEventListener('click',()=>{if(directMode)return;if(id==='quick')openModal('quick');else if(id==='photo')openModal('photo');else if(id==='alla')switchMode('cleaner');else nav(id);});
+      bar.append(b);
+    }
+  }
+  function drawShortcuts(){
+    for(const [index,id] of ['zmQuick1','zmQuick2'].entries()){
+      const sel=get(id);sel.replaceChildren();
+      for(const [key,label] of shortcuts){const opt=el('option','',label);opt.value=key;sel.append(opt);}
+      sel.value=draft.shortcuts[index];
+      sel.onchange=()=>{draft.shortcuts[index]=sel.value;};
+    }
+  }
+  function screenTargets(d){return [...d.container.children].filter(n=>d.group==='menu'?n.dataset.module:n.dataset.homeModule);}
+  function screenKey(d,node){return d.group==='menu'?node.dataset.module:node.dataset.homeModule;}
+  function findScreenTarget(d,x,y){return screenTargets(d).find(n=>{const r=n.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom;})||null;}
+  function updateScreenTarget(d){
+    const target=findScreenTarget(d,d.x,d.y);
+    if(d.target!==target){d.target?.classList.remove('zm-screen-target');d.target=target;target?.classList.toggle('zm-screen-target',target!==d.node);}
+    d.ghost.style.left=(d.x+10)+'px';d.ghost.style.top=(d.y+10)+'px';
+  }
+  function screenAutoScroll(){
+    const d=screenDrag;if(!d)return;
+    const h=window.innerHeight;let step=d.y<75?-8:d.y>h-75?8:0;
+    if(step&&d.group==='home'){window.scrollBy(0,step);updateScreenTarget(d);}
+    d.raf=requestAnimationFrame(screenAutoScroll);
+  }
+  function startScreenDrag(e,group,node,container){
+    if(!directMode||screenDrag||!canCustomize()||(e.pointerType==='mouse'&&e.button!==0))return;
+    e.preventDefault();e.stopPropagation();
+    const ghost=el('div','zm-screen-ghost',Object.fromEntries(group==='menu'?menus:homes)[group==='menu'?node.dataset.module:node.dataset.homeModule]);
+    document.body.append(ghost);node.classList.add('zm-screen-source');
+    const d={group,node,container,ghost,pointer:e.pointerId,x:e.clientX,y:e.clientY,target:null,raf:0};screenDrag=d;
+    try{container.setPointerCapture(e.pointerId);}catch{screenDrag=null;ghost.remove();node.classList.remove('zm-screen-source');return;}
+    container.addEventListener('pointermove',moveScreenDrag);
+    container.addEventListener('pointerup',finishScreenDrag);
+    container.addEventListener('pointercancel',cancelScreenDrag);
+    container.addEventListener('lostpointercapture',cancelScreenDrag);
+    updateScreenTarget(d);d.raf=requestAnimationFrame(screenAutoScroll);
+  }
+  function moveScreenDrag(e){const d=screenDrag;if(!d||d.pointer!==e.pointerId)return;e.preventDefault();d.x=e.clientX;d.y=e.clientY;updateScreenTarget(d);}
+  function endScreenDrag(e,cancel=false){
+    const d=screenDrag;if(!d||d.pointer!==e.pointerId)return;
+    if(!cancel){d.x=e.clientX;d.y=e.clientY;updateScreenTarget(d);}
+    screenDrag=null;cancelAnimationFrame(d.raf);
+    d.container.removeEventListener('pointermove',moveScreenDrag);d.container.removeEventListener('pointerup',finishScreenDrag);
+    d.container.removeEventListener('pointercancel',cancelScreenDrag);d.container.removeEventListener('lostpointercapture',cancelScreenDrag);
+    d.node.classList.remove('zm-screen-source');d.target?.classList.remove('zm-screen-target');d.ghost.remove();
+    try{if(d.container.hasPointerCapture(d.pointer))d.container.releasePointerCapture(d.pointer);}catch{}
+    if(!cancel&&canCustomize()&&d.target&&d.target!==d.node){
+      const arr=[...layout[d.group]],a=arr.indexOf(screenKey(d,d.node)),b=arr.indexOf(screenKey(d,d.target));
+      if(a>=0&&b>=0){[arr[a],arr[b]]=[arr[b],arr[a]];const next={...layout,[d.group]:arr};try{localStorage.setItem(STORAGE,JSON.stringify(next));layout=next;}catch{alert('Не удалось сохранить порядок');}}
+    }
+    if(canCustomize())render();
+  }
+  function finishScreenDrag(e){endScreenDrag(e);}
+  function cancelScreenDrag(e){endScreenDrag(e,true);}
+  get('zmDirectLayout').addEventListener('click',()=>{
+    if(!canCustomize())return;
+    directMode=!directMode;
+    if(directMode){page='dashboard';selected='all';}
+    render();
+  });
+  document.getElementById('zmLogout').addEventListener('click',()=>{
+    if(screenDrag)endScreenDrag({pointerId:screenDrag.pointer},true);
+    directMode=false;document.body.classList.remove('zm-screen-edit');
+  });
+
   get('zmLayoutOpen').addEventListener('click',openSettings);
   get('zmLayoutClose').addEventListener('click',()=>get('zmLayoutDialog').close());
   get('zmLayoutReset').addEventListener('click',()=>{
-    draft={menu:[...defaultOrder.menu],home:[...defaultOrder.home]};
+    draft={menu:[...defaultOrder.menu],home:[...defaultOrder.home],shortcuts:[...defaultOrder.shortcuts]};drawShortcuts();
     drawGroup('menu');drawGroup('home');get('zmLayoutStatus').textContent='Порядок по умолчанию восстановлен. Нажмите «Сохранить порядок».';
   });
   get('zmLayoutSave').addEventListener('click',()=>{
     if(!draft||!canCustomize())return;
-    const next={menu:normalize(draft.menu,defaultOrder.menu),home:normalize(draft.home,defaultOrder.home)};
+    const next={menu:normalize(draft.menu,defaultOrder.menu),home:normalize(draft.home,defaultOrder.home),shortcuts:normalizeShortcuts([get('zmQuick1').value,get('zmQuick2').value])};
     try{localStorage.setItem(STORAGE,JSON.stringify(next));}catch{get('zmLayoutStatus').textContent='Не удалось сохранить порядок на устройстве. Проверьте доступ к хранилищу браузера.';return;}
     layout=next;get('zmLayoutDialog').close();render();
   });
   get('zmLayoutDialog').addEventListener('close',()=>{if(drag)endDrag({pointerId:drag.pointer},true);draft=null;});
   const oldRender=render;
-  render=function(){const scroll=get('tabs')?.scrollLeft||0;oldRender();syncView(scroll);};
+  render=function(){if(screenDrag&&canCustomize())return;const scroll=get('tabs')?.scrollLeft||0;oldRender();syncView(scroll);};
   const oldWarehouse=ss3Render;
   ss3Render=function(){const scroll=get('tabs')?.scrollLeft||0;oldWarehouse();if(page==='warehouse3'&&canCustomize())applyMenu(scroll);};
   syncView(get('tabs')?.scrollLeft||0);
 })();
+</script>
+<style>
+#modal{width:min(720px,calc(100% - 20px));max-height:calc(100dvh - 26px);border-radius:20px;overscroll-behavior:contain}
+#modal .modalhead{position:sticky;top:0;background:#fff;z-index:5;gap:12px}
+#modal .modalhead h2{font-size:clamp(17px,4.6vw,22px)}
+#modal .modalbody{padding:16px}
+#modal input,#modal select,#modal textarea{font-size:16px}
+.zm-photo-field{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.zm-photo-field input[type=file]{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:0!important;opacity:0!important;clip-path:inset(50%);overflow:hidden}
+.zm-camera-button{width:100%;min-height:145px;border:2px dashed #c0b9ed;border-radius:16px;background:#f3f1ff;color:#4f42c5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:700}
+.zm-camera-icon{font-size:38px;line-height:1}
+.zm-media-actions{display:flex;gap:8px;flex-wrap:wrap}
+.zm-media-actions .btn{flex:1}
+#modal .photo,#ss3preview{display:block;width:100%;max-height:min(420px,55dvh)!important;object-fit:contain;object-position:center;background:#f3f4f6;border-radius:14px}
+#zmRemovePhoto[hidden]{display:none}
+.zm-media-thumbs{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:10px}
+.zm-media-thumb{border:1px solid var(--line);border-radius:12px;padding:0;background:#fff;color:var(--ink);overflow:hidden;display:flex;flex-direction:column;align-items:stretch}
+.zm-media-thumb img,.zm-media-thumb video{width:100%;height:130px;object-fit:cover;background:#eef0f4}
+.zm-media-thumb span{padding:8px;font-size:12px;text-align:center}
+#zmMediaDialog{width:min(850px,calc(100% - 20px));max-height:95dvh}
+#zmMediaContent{padding:12px;display:grid;gap:12px}
+#zmMediaContent img,#zmMediaContent video{max-width:100%;width:100%;max-height:70dvh;object-fit:contain;border-radius:12px;background:#f3f4f8}
+.zm-norm-toolbar{position:sticky;top:63px;background:white;z-index:4;padding:8px 0}
+.zm-norm-row{display:grid;grid-template-columns:minmax(0,1fr) 85px;gap:8px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.zm-norm-row small{display:block;color:var(--muted);font-size:11px}
+.zm-norm-row[hidden]{display:none}
+.zm-add-form{border:1px solid #e0dcfa;background:#f9f8ff;padding:12px;border-radius:12px;margin:10px 0}
+.zm-add-form[hidden]{display:none}
+.zm-norm-footer{position:sticky;bottom:0;background:#fff;padding:12px 0 2px;box-shadow:0 -8px 15px #fff}
+.zm-sched-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.zm-count{display:inline-flex;min-width:28px;height:28px;padding:4px 8px;justify-content:center;align-items:center;background:#d44858;color:white;border-radius:100px;font-weight:800;font-size:14px}
+.zm-count.zero{background:#e8ebf0;color:#626a7a}
+.zm-schedule-card{border:1px solid #e0e3ec;border-radius:13px;background:#fff;padding:12px;margin:9px 0;display:grid;gap:8px}
+.zm-schedule-card.urgent{border-color:#e2a2a4;background:#fff7f6}
+.zm-urgent{font-size:11px;font-weight:750;color:#ad2934;background:#ffe4e4;border-radius:8px;padding:5px 8px;white-space:nowrap}
+.zm-sched-meta{font-size:12px;color:#666f82;line-height:1.55}
+.zm-sched-actions{display:flex;flex-wrap:wrap;gap:7px}
+.zm-sched-list{display:grid;gap:4px}
+.zm-sched-state{font-size:12px;color:#6b7280;margin-top:8px}
+.zm-sched-days{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.zm-sched-info{border-left:3px solid #b6a8e9;padding:7px 10px;margin:8px 0;font-size:12px;color:#5a6073}
+.zm-screen-edit #tabs{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));overflow:visible}
+.zm-screen-edit #tabs .tab{touch-action:none;white-space:normal;min-height:46px;border:1px dashed #b6adea;background:#f4f1ff;color:#5446bc}
+.zm-screen-edit #tabs .tab.active{border-color:#5446bc;background:#e6e1ff;color:#4035a3}
+.zm-screen-edit [data-home-module]{border:2px dashed #b6adea!important;border-radius:15px;position:relative;padding-top:5px}
+.zm-screen-edit [data-home-module="metrics"]{display:grid}
+.zm-screen-edit [data-home-module] > :not(.zm-screen-handle){pointer-events:none}
+.zm-screen-handle{grid-column:1/-1;width:100%;text-align:left;background:#e8e4ff;color:#5143bd;border-radius:12px;padding:12px 14px;touch-action:none;user-select:none;font-weight:750;cursor:grab}
+.zm-screen-source{opacity:.5}
+.zm-screen-target{outline:3px solid #6552e1!important;outline-offset:3px;background-color:#eeebff!important}
+.zm-screen-ghost{position:fixed;z-index:9999;pointer-events:none;background:#5546ce;color:white;border-radius:13px;padding:11px 18px;font-weight:700;max-width:200px;box-shadow:0 12px 30px #1f164b42}
+body:not(.cleaner-mode):not(.zm-locked) header .top>button[onclick="openModal('quick')"]{display:none!important}
+#modeBar{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;max-width:60%}
+#modeBar .zm-shortcut{font-size:13px;line-height:1.25;color:#5141c7;background:#efedff;border-radius:12px;padding:11px 13px;font-weight:750;white-space:normal;max-width:150px}
+@media(max-width:520px){.top{gap:8px;align-items:flex-start}.top .logo{font-size:19px}#modeBar .zm-shortcut{max-width:110px;padding:10px 9px;font-size:12px}.zm-camera-button{min-height:148px}.zm-norm-toolbar{top:60px}}
+</style>
+
+<script>
+/* Zentrum Manager — local UI improvements, calendar proposals and a full data backup.
+   No automatic stock deductions from Smoobu; remote proposals require confirmation.
+   Existing login and storage schema are preserved. */
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const admin=()=>!document.body.classList.contains('zm-locked')&&!cleanerMode;
+const safeId=x=>/^[a-zA-Z0-9_-]+$/.test(String(x));
+const field=(label,content)=>'<div class="field"><label>'+label+'</label>'+content+'</div>';
+const modal=(title,html)=>{const d=$('modal');$('modalTitle').textContent=title;$('modalBody').innerHTML=html;if(!d.open)d.showModal();};
+
+/* Norm editor — save once, preserve draft values when adding/searching. */
+let normDraft=null;
+function normRow(p,n){
+  return '<div class="zm-norm-row" data-product="'+esc(p.id)+'" data-search="'+esc(STAY_NORMAL(p.name+' '+(p.category||'')))+'"><div>'+esc(p.emoji||'📦')+' '+esc(p.name)+'<small>'+esc(p.unit||'шт')+(zmReusable(p)?' · многоразовое (не списывается)':' · расходник')+'</small></div><input aria-label="'+esc(p.name)+'" type="number" min="0" step="1" value="'+esc(n)+'" name="'+esc(p.id)+'"></div>';
+}
+function searchNorm(){
+  const q=STAY_NORMAL($('zmNormSearch')?.value);
+  for(const row of $('zmNormRows')?.children||[])row.hidden=Boolean(q&&!row.dataset.search.includes(q));
+}
+function drawNorm(a){
+  const current=state.rules[a.id]||{};
+  normDraft={apt:a.id,added:[]};
+  modal('Нормы на уборку · '+a.name,
+    '<form id="zmNormForm"><div class="zm-norm-toolbar"><div style="display:flex;gap:8px;align-items:center"><input id="zmNormSearch" type="search" placeholder="Найти предмет" aria-label="Поиск предметов"><button type="button" class="btn secondary" id="zmNormAdd" style="white-space:nowrap">＋ Предмет</button></div></div>'+
+    '<div id="zmNormAddForm" class="zm-add-form" hidden><h3 style="margin:0 0 8px">Новый предмет</h3>'+
+    '<div class="toolbar" style="margin:0 0 9px"><button type="button" class="btn light small" data-example="Халат L">Халат L</button><button type="button" class="btn light small" data-example="Халат XL">Халат XL</button></div>'+
+    field('Название','<input id="zmNewName" maxlength="70" placeholder="Например, халат L">')+
+    field('Тип','<select id="zmNewReusable"><option value="yes">Многоразовый предмет</option><option value="no">Расходный материал</option></select>')+
+    '<div class="cols">'+field('Единица','<select id="zmNewUnit"><option>шт</option><option>пар</option><option>уп.</option><option>бут.</option><option>рул.</option><option>капс.</option></select>')+
+    field('Норма на уборку','<input id="zmNewNorm" type="number" min="0" step="1" value="0">')+'</div>'+
+    '<button type="button" class="btn" id="zmAddNormItem">Добавить в список</button><div class="smalltext" id="zmNormError" role="status"></div></div>'+
+    '<p class="smalltext">Многоразовые предметы учитываются в отчёте без автоматического списания.</p>'+
+    '<div id="zmNormRows">'+state.products.map(p=>normRow(p,Number(current[p.id]||0))).join('')+'</div>'+
+    '<div class="zm-norm-footer"><button type="submit" class="btn" style="width:100%">Сохранить нормы</button></div></form>');
+  $('zmNormSearch').addEventListener('input',searchNorm);
+  $('zmNormAdd').addEventListener('click',()=>{$('zmNormAddForm').hidden=!$('zmNormAddForm').hidden;if(!$('zmNormAddForm').hidden)$('zmNewName').focus();});
+  for(const b of $('zmNormAddForm').querySelectorAll('[data-example]'))b.addEventListener('click',()=>{$('zmNewName').value=b.dataset.example;$('zmNewReusable').value='yes';$('zmNewUnit').value='шт';$('zmNewNorm').focus();});
+  $('zmAddNormItem').addEventListener('click',()=>{
+    if(!normDraft)return;
+    const name=$('zmNewName').value.trim(),n=Number($('zmNewNorm').value),msg=$('zmNormError'),reusable=$('zmNewReusable').value==='yes';
+    if(!name||!STAY_NORMAL(name)||!Number.isSafeInteger(n)||n<0||n>100000){msg.textContent='Укажите название и целое неотрицательное количество.';return;}
+    const same=[...state.products,...normDraft.added].find(p=>STAY_NORMAL(p.name)===STAY_NORMAL(name));
+    if(same){$('zmNormSearch').value='';searchNorm();const row=[...$('zmNormRows').children].find(r=>r.dataset.product===same.id);row?.querySelector('input')?.focus();msg.textContent='Этот предмет уже есть в списке. Измените его норму.';return;}
+    const p={id:uid(),name,emoji:reusable?'🧺':'📦',unit:$('zmNewUnit').value,min:0,reusable,category:reusable?'🛏️ Постель и текстиль':'📦 Другое',aliases:[name]};
+    normDraft.added.push(p);$('zmNormRows').insertAdjacentHTML('beforeend',normRow(p,n));$('zmNormSearch').value='';searchNorm();$('zmNewName').value='';$('zmNewNorm').value='0';$('zmNormAddForm').hidden=true;
+    const row=$('zmNormRows').lastElementChild;row.scrollIntoView({block:'center',behavior:'smooth'});row.querySelector('input').focus({preventScroll:true});
+  });
+  $('zmNormForm').addEventListener('submit',e=>{
+    e.preventDefault();if(!admin()||!normDraft||normDraft.apt!==a.id)return;
+    const rules={...(state.rules[a.id]||{})};
+    for(const input of $('zmNormRows').querySelectorAll('input')){
+      const n=Number(input.value);if(!Number.isSafeInteger(n)||n<0||n>100000){alert('Норма должна быть целым неотрицательным числом.');return;}
+      rules[input.name]=n;
+    }
+    const before=JSON.stringify(state);
+    try{
+      for(const p of normDraft.added){
+        if(state.products.some(x=>x.id===p.id||STAY_NORMAL(x.name)===STAY_NORMAL(p.name)))throw Error('Предмет уже добавлен. Откройте настройки заново.');
+        state.products.push(p);for(const apt of state.apartments){state.stock[apt.id]??={};state.stock[apt.id][p.id]??=0;}
+      }
+      state.rules[a.id]=rules;localStorage.setItem(KEY,JSON.stringify(state));
+    }catch(err){state=JSON.parse(before);alert(err.message||'Не удалось сохранить нормы');return;}
+    normDraft=null;closeM();render();
+  });
+}
+
+/* Camera picker and actual media association for inventory count. */
+let pickedPhoto=null, savingPhoto=false, fileSequence=0;
+function clearPhoto(){
+  pickedPhoto=null;
+  if(photoURL)URL.revokeObjectURL(photoURL);photoURL='';
+  const im=$('photoPreview');if(im){im.removeAttribute('src');im.style.display='none';}
+  const input=$('photoInput');if(input)input.value='';
+  const remove=$('zmRemovePhoto');if(remove)remove.hidden=true;
+  const status=input?.closest('.zm-photo-field')?.querySelector('.zm-photo-status');if(status)status.textContent='';
+}
+window.zmClearPhoto=clearPhoto;
+previewPhoto=function(e){
+  const f=e.target.files?.[0];if(!f)return;
+  if(!f.type.startsWith('image/')){alert('Выберите изображение');return;}
+  if(photoURL)URL.revokeObjectURL(photoURL);pickedPhoto=f;photoURL=URL.createObjectURL(f);
+  const im=$('photoPreview');if(im){im.src=photoURL;im.style.display='block';}
+  if($('zmRemovePhoto'))$('zmRemovePhoto').hidden=false;
+};
+async function deleteMedia(id){
+  const db=await mediaDB();return new Promise((ok,no)=>{const tx=db.transaction('files','readwrite');tx.objectStore('files').delete(id);tx.oncomplete=()=>{db.close();ok();};tx.onerror=()=>{db.close();no(tx.error);};});
+}
+savePhoto=async function(){
+  if(savingPhoto||!admin())return;
+  const a=$('photoA')?.value,p=$('photoP')?.value,n=Number($('photoN')?.value),mode=$('photoMode')?.value;
+  if(!ap(a)||!pr(p)||!$('photoN')?.value||!Number.isSafeInteger(n)||n<0||!['set','add'].includes(mode)){alert('Введите целое неотрицательное количество.');return;}
+  savingPhoto=true;const btn=$('zmSavePhotoBtn'), status=$('voiceMsg'), dialog=$('modal');
+  if(btn)btn.disabled=true;if(status)status.textContent='Сохраняем…';
+  let mediaId=null, before=null, committed=false;
+  try{
+    if(pickedPhoto)mediaId=await putMedia(pickedPhoto,'inventory-'+uid(),'stock');
+    if(!admin()||!dialog.open||$('zmSavePhotoBtn')!==btn){if(mediaId)await deleteMedia(mediaId);return;}
+    before=JSON.stringify(state);
+    change(a,p,mode==='set'?n-qty(a,p):n,'Фото / голос',mediaId?'Фото сохранено на устройстве':'Количество внесено без фото');
+    if(mediaId)state.activity[0].mediaId=mediaId;
+    localStorage.setItem(KEY,JSON.stringify(state));committed=true;clearPhoto();closeM();render();
+  }catch(err){
+    if(!committed){if(before)state=JSON.parse(before);if(mediaId)try{await deleteMedia(mediaId);}catch{};alert('Не удалось сохранить: '+(err.message||'проверьте память устройства')+'. Остаток не изменён.');}else alert('Запись сохранена. Откройте раздел истории заново.');
+  }finally{savingPhoto=false;if(btn?.isConnected)btn.disabled=false;}
+};
+function decoratePicker(input){
+  if(input.dataset.zmCamera||input.type!=='file'||!/(image|video)\/\*/.test(input.accept))return;
+  input.dataset.zmCamera='1';const accept=input.accept,disabled=input.disabled,multi=input.multiple;
+  const box=document.createElement('div');box.className='zm-photo-field';
+  input.parentNode.insertBefore(box,input);box.append(input);
+  const camera=document.createElement('button');camera.type='button';camera.className='zm-camera-button';camera.disabled=disabled;
+  camera.innerHTML='<span class="zm-camera-icon" aria-hidden="true">📷</span><span>Сделать фото</span><small>Открыть камеру</small>';
+  const open=(kind)=>{
+    if(input.disabled)return;
+    // Use the same input so required validation and existing onchange stay intact.
+    if(kind==='gallery'){input.accept=accept;input.removeAttribute('capture');input.multiple=multi;}
+    else{input.accept=kind==='video'?'video/*':'image/*';input.setAttribute('capture','environment');input.multiple=false;}
+    input.click();
+  };
+  camera.addEventListener('click',()=>open('camera'));box.append(camera);
+  const actions=document.createElement('div');actions.className='zm-media-actions';
+  const gallery=document.createElement('button');gallery.type='button';gallery.className='btn secondary small';gallery.textContent='Из галереи';gallery.disabled=disabled;gallery.onclick=()=>open('gallery');actions.append(gallery);
+  if(accept.includes('video/')){
+    const video=document.createElement('button');video.type='button';video.className='btn secondary small';video.textContent='🎥 Видео';video.disabled=disabled;video.onclick=()=>open('video');actions.append(video);
+  }
+  box.append(actions);
+  const status=document.createElement('div');status.className='smalltext zm-photo-status';status.setAttribute('role','status');box.append(status);
+  input.addEventListener('change',()=>{if(input.files?.length)status.textContent=input.files.length>1?'Выбрано: '+input.files.length:input.files[0].type.startsWith('video/')?'Видео выбрано':'Фото выбрано';});
+}
+function decorateAll(){for(const input of document.querySelectorAll('#modal input[type=file],#view input[type=file]'))decoratePicker(input);}
+const observer=new MutationObserver(decorateAll);
+observer.observe($('modalBody'),{childList:true,subtree:true});observer.observe($('view'),{childList:true,subtree:true});
+$('modal').addEventListener('close',()=>{normDraft=null;if(!savingPhoto)clearPhoto();});
+const baseModal=openModal;
+openModal=function(type,id){
+  if(type==='rule'&&admin()){const a=ap(id||selected)||state.apartments[0];if(a)drawNorm(a);return;}
+  if(type==='photo')clearPhoto();
+  baseModal(type,id);decorateAll();
+};
+
+/* View big photo or video without treating it as a download first. */
+const mediaDialog=document.createElement('dialog');mediaDialog.id='zmMediaDialog';mediaDialog.setAttribute('aria-label','Просмотр фото или видео');
+mediaDialog.innerHTML='<div class="modalhead"><h2>Фото / видео</h2><button class="x" type="button" aria-label="Закрыть" id="zmMediaClose">×</button></div><div id="zmMediaContent"></div>';
+document.body.append(mediaDialog);let mediaPreviewUrl='';
+$('zmMediaClose').onclick=()=>mediaDialog.close();
+mediaDialog.addEventListener('close',()=>{if(mediaPreviewUrl)URL.revokeObjectURL(mediaPreviewUrl);mediaPreviewUrl='';$('zmMediaContent').replaceChildren();});
+async function fetchMedia(id){const db=await mediaDB();return new Promise((ok,no)=>{const r=db.transaction('files','readonly').objectStore('files').get(id);r.onsuccess=()=>{db.close();ok(r.result);};r.onerror=()=>{db.close();no(r.error);};});}
+showMedia=async function(id){
+ try{const x=await fetchMedia(id);if(document.body.classList.contains('zm-locked'))return;if(!x?.file)return alert('Фото или видео не найдено на этом устройстве');if(mediaPreviewUrl)URL.revokeObjectURL(mediaPreviewUrl);
+  mediaPreviewUrl=URL.createObjectURL(x.file);const content=$('zmMediaContent');content.replaceChildren();
+  const el=document.createElement(x.type.startsWith('video/')?'video':'img');el.src=mediaPreviewUrl;el.alt=x.name||'Вложение';if(el.tagName==='VIDEO'){el.controls=true;el.playsInline=true;}content.append(el);
+  const link=document.createElement('a');link.href=mediaPreviewUrl;link.download=x.name||'media';link.className='btn secondary';link.textContent='Скачать оригинал';content.append(link);
+  if(!mediaDialog.open)mediaDialog.showModal();
+ }catch{alert('Не удалось открыть вложение');}
+};
+const thumbURLs=new Map();
+function purgeThumbs(){for(const [node,urls] of thumbURLs){if(!node.isConnected){urls.forEach(u=>URL.revokeObjectURL(u));thumbURLs.delete(node);}}}
+renderAttachments=async function(bookingId,phase){
+  const node=$('files'+phase);if(!node)return;
+  try{
+    const items=await listMedia(bookingId,phase);if(!node.isConnected)return;
+    purgeThumbs();(thumbURLs.get(node)||[]).forEach(u=>URL.revokeObjectURL(u));const urls=[];thumbURLs.set(node,urls);node.replaceChildren();node.classList.add('zm-media-thumbs');
+    for(const x of items){if(!x.file)continue;const b=document.createElement('button');b.type='button';b.className='zm-media-thumb';b.onclick=()=>showMedia(x.id);
+      if(x.type.startsWith('image/')){const im=document.createElement('img'),url=URL.createObjectURL(x.file);urls.push(url);im.src=url;im.alt='Фото';b.append(im);}
+      const t=document.createElement('span');t.textContent=x.type.startsWith('video/')?'🎥 Видео':'📷 Открыть';b.append(t);node.append(b);
+    }
+    if(!node.children.length)node.textContent='Вложений пока нет';
+  }catch{if(node.isConnected)node.textContent='Хранилище вложений недоступно';}
+};
+new MutationObserver(purgeThumbs).observe($('view'),{childList:true,subtree:true});
+
+/* Full export. Keep the two original ledgers separate; no auth token or secrets included. */
+function allMedia(){return mediaDB().then(db=>new Promise((ok,no)=>{const r=db.transaction('files','readonly').objectStore('files').getAll();r.onsuccess=()=>{db.close();ok(r.result);};r.onerror=()=>{db.close();no(r.error);};}));}
+function dataURL(blob){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=()=>no(r.error);r.readAsDataURL(blob);});}
+window.zmFullBackup=async function(){
+  if(!admin())return;
+  const status=$('zmBackupStatus'),btn=$('zmBackupButton');if(btn?.disabled)return;
+  if(btn)btn.disabled=true;
+  try{
+    const snapshot=JSON.parse(JSON.stringify({apartments:state,warehouse:ss3,layout:JSON.parse(localStorage.getItem('zentrum_manager_layout_v1')||'{}')}));
+    const media=await allMedia(),files=[];
+    for(const [i,x] of media.entries()){if(status)status.textContent='Подготовка фото и видео: '+(i+1)+' / '+media.length;if(!x.file)throw Error('Одно из вложений повреждено');const {file,...meta}=x;files.push({...meta,dataURL:await dataURL(file)});}
+    if(!admin())return;
+    const bundle={format:'zentrum-manager-backup-v1',createdAt:new Date().toISOString(),data:snapshot,media:files};
+    const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify({state:snapshot.apartments,warehouse:snapshot.warehouse})));
+    const fingerprint=Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
+    download('Zentrum-Manager-Backup-'+dateBerlin(0)+'.json',JSON.stringify(bundle),'application/json');
+    window.zmBackupFingerprint=fingerprint;
+    if(status)status.textContent='Резервная копия подготовлена. Проверьте, что файл появился в загрузках. Не импортируйте её через старый CSV/JSON-импорт.';
+  }catch(err){if(status)status.textContent='Полная копия не создана: '+(err.message||'не удалось прочитать данные')+'. Скачайте отдельные копии обоих складов и сообщите администратору.';}
+  finally{if(btn)btn.disabled=false;}
+};
+
+/* Calendar — real Smoobu dates as read-only suggestions, safe confirmation into local tasks. */
+const aptMap={1:'a1',2:'a2'};
+const defaultTimes={arrival:'15:00',departure:'11:00',duration:120};
+function dateBerlin(days=0){
+  const a=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  const f=Object.fromEntries(a.map(x=>[x.type,x.value]));const d=new Date(Date.UTC(+f.year,+f.month-1,+f.day+days));
+  return d.toISOString().slice(0,10);
+}
+window.zmDateBerlin=dateBerlin;
+const validDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(String(s??''))&&Number.isFinite(Date.parse(s+'T12:00:00Z'))&&new Date(s+'T12:00:00Z').toISOString().slice(0,10)===s;
+const validTime=s=>/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(String(s??''));
+const mins=s=>Number(s.slice(0,2))*60+Number(s.slice(3,5));
+const hm=n=>('0'+Math.floor(n/60)).slice(-2)+':'+('0'+n%60).slice(-2);
+const fmtDate=s=>validDate(s)?s.slice(8,10)+'.'+s.slice(5,7)+'.'+s.slice(0,4):'—';
+function settings(){const v=state.zmScheduleDefaults||{};return {arrival:validTime(v.arrival)?v.arrival:defaultTimes.arrival,departure:validTime(v.departure)?v.departure:defaultTimes.departure,duration:Number.isInteger(v.duration)&&v.duration>=15&&v.duration<=600?v.duration:defaultTimes.duration};}
+function timeOf(key,kind){const v=state.zmScheduleTimes?.[key]?.[kind];return validTime(v)?{value:v,custom:true}:{value:settings()[kind],custom:false};}
+function cloudRows(){
+  const feed=window.zmReservationFeed?.()||{loaded:false,records:[]};
+  const rows=[];for(const r of feed.records||[]){
+    const id=String(r.smoobu_id),apt=aptMap[r.apartment_id];
+    if(!apt||!ap(apt)||!/^\d+$/.test(id)||!validDate(r.arrival)||!validDate(r.departure)||r.departure<r.arrival)continue;
+    const st=String(r.status??'').trim(),label=String(r.zmDisplayStatus||'');
+    const excluded=/cancel|отмен|block|блокиров|closed|unavailable|no.?show|неявк/i.test(st+' '+label);
+    const uncertain=!excluded&&(!/^(confirmed|booked|new|active|accepted|reservation|ok|подтверждено|забронировано|бронирование)$/i.test(st)||!(Number(r.guests)>0));
+    rows.push({key:'s:'+id,id,apt,arrival:r.arrival,departure:r.departure,excluded,uncertain,status:label||st||'Не указан',source:'cloud'});
+  }
+  return {feed,rows};
+}
+function linkedStatus(b,context){
+  if(!b.zmSmoobuId||b.done)return {ok:true};
+  const {feed,rows}=context||cloudRows(),r=rows.find(x=>x.id===String(b.zmSmoobuId));
+  if(!feed.loaded||feed.error||!r)return {ok:false,why:'Нет свежих данных Smoobu. Проверьте бронирование.'};
+  if(r.excluded)return {ok:false,why:'Бронирование отменено или заблокировано.'};
+  if(r.apt!==b.a||r.arrival!==b.checkin||r.departure!==b.checkout)return {ok:false,why:'Даты бронирования изменились. Нужно проверить задание.'};
+  return {ok:true};
+}
+const oldAvailability=stayAvailable;
+stayAvailable=function(b){return oldAvailability(b)&&linkedStatus(b).ok;};
+function scheduleModel(day){
+  const {feed,rows}=cloudRows(),allLocal=(state.bookings||[]).filter(b=>safeId(b.id)&&ap(b.a)&&validDate(b.checkin)&&validDate(b.checkout)&&stayBookingActive(b));
+  const arrivals=[...rows.filter(x=>!x.excluded),...allLocal.filter(b=>!b.zmSmoobuId&&!rows.some(r=>!r.excluded&&r.apt===b.a&&r.arrival===b.checkin)).map(b=>({key:'l:'+b.id,apt:b.a,arrival:b.checkin,departure:b.checkout,source:'local'}))];
+  const out=[];
+  function make(x,b=null){
+    if(x.departure!==day)return;
+    const next=arrivals.filter(r=>r.apt===x.apt&&r.key!==x.key&&r.arrival>=day).sort((a,b)=>a.arrival.localeCompare(b.arrival)||timeOf(a.key,'arrival').value.localeCompare(timeOf(b.key,'arrival').value))[0];
+    const departure=timeOf(x.key,'departure'),arrival=next&&timeOf(next.key,'arrival'),same=Boolean(next&&next.arrival===day);
+    const gap=same?mins(arrival.value)-mins(departure.value):null;
+    const priority=same&&(arrival.value<settings().arrival||departure.value>settings().departure||gap<settings().duration);
+    const review=b?.zmSmoobuId?linkedStatus(b,{feed,rows}):{ok:true};
+    out.push({...x,b,next,departureTime:departure,arrivalTime:arrival,gap,priority,same,done:Boolean(b?.done),review});
+  }
+  for(const r of rows.filter(x=>!x.excluded&&x.departure===day)){
+    const linked=allLocal.find(b=>String(b.zmSmoobuId||'')===r.id);
+    // Match old local entries on apartment and departure to avoid duplicate stock deductions.
+    const manual=allLocal.find(b=>!b.zmSmoobuId&&b.a===r.apt&&b.checkout===r.departure);
+    if(linked||manual){const b=linked||manual;if(b.checkout!==day||out.some(t=>t.b?.id===b.id))continue;make({...r,key:r.key},b);}
+    else make(r);
+  }
+  for(const b of allLocal.filter(b=>b.checkout===day)){
+    if(out.some(t=>t.b?.id===b.id))continue;
+    make({key:b.zmSmoobuId?'s:'+b.zmSmoobuId:'l:'+b.id,apt:b.a,arrival:b.checkin,departure:b.checkout,source:b.zmSmoobuId?'cloud':'local'},b);
+  }
+  const taskOrder=t=>t.done?3:!t.review.ok?2:t.priority?0:1;
+  out.sort((a,b)=>taskOrder(a)-taskOrder(b)||a.departureTime.value.localeCompare(b.departureTime.value)||a.apt.localeCompare(b.apt));
+  return {day,feed,rows:out,arrivals:arrivals.filter(r=>r.arrival===day)};
+}
+const badge=n=>'<span class="zm-count'+(n?'':' zero')+'">'+n+'</span>';
+function count(model){return model.rows.filter(t=>!t.done&&t.review.ok).length;}
+function scheduleStatus(model){
+  if(model.feed.error)return 'Не удалось обновить Smoobu. Данные могут быть устаревшими; проверяйте задания.';
+  if(!model.feed.loaded)return 'Ожидаем данные Smoobu. Показаны имеющиеся местные задания.';
+  return 'Smoobu · получено '+new Date(model.feed.at).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Berlin'})+' · задания и время пока на этом устройстве.';
+}
+function timeLabel(t){return esc(t.value)+(t.custom?'':' <small>(стандарт)</small>');}
+function cardHTML(t,model){
+  const key=esc(t.key),pending=!t.b,blocked=!t.review.ok,done=t.done;
+  let status=done?'✓ Завершена':blocked?'⚠ Требует проверки':pending?'Из Smoobu · подтвердить':getCleaning(t.b).status==='in_progress'?'В работе':'Ожидает';
+  let actions='';
+  if(!done&&!blocked&&pending&&!model.feed.error&&model.feed.loaded)
+    actions+='<button type="button" class="btn small" data-schedule-action="confirm" data-task="'+key+'">Подтвердить уборку</button>';
+  if(t.b&&!blocked)actions+='<button class="btn secondary small" data-schedule-action="open" data-task="'+key+'" type="button">'+(done?'Отчёт':'Открыть уборку')+'</button>';
+  if(t.b&&!done&&!blocked&&getCleaning(t.b).status!=='in_progress')actions+='<button type="button" class="btn light small" data-schedule-action="start" data-task="'+key+'">Начать</button>';
+  if(!done&&!blocked)actions+='<button type="button" class="btn light small" data-schedule-action="times" data-task="'+key+'">🕒 Время</button>';
+  const next=t.next?fmtDate(t.next.arrival)+' · '+timeLabel(t.arrivalTime):'Нет известного следующего заезда';
+  const shortage=t.same&&t.gap<settings().duration;
+  return '<article class="zm-schedule-card'+(t.priority&&!done?' urgent':'')+'" data-task-card="'+key+'"><div class="zm-sched-heading"><b>🏠 '+esc(ap(t.apt)?.name||'Квартира')+'</b>'+(t.priority&&!done?'<span class="zm-urgent">🔴 Приоритет</span>':'')+'</div><div class="zm-sched-meta"><b>'+esc(status)+'</b><br>Выезд: '+timeLabel(t.departureTime)+'<br>Следующий заезд: '+next+
+    (t.same?'<br><b>Окно уборки:</b> '+(t.gap>=0?esc(t.departureTime.value)+'–'+esc(t.arrivalTime.value):'Заезд раньше выезда'):'')+
+    (shortage?'<br><b style="color:#ad2934">Мало времени на уборку</b>':'')+
+    (pending&&t.uncertain?'<br>Проверьте статус (не подтверждён канал брони).':'')+(blocked?'<br>'+esc(t.review.why):'')+'</div><div class="zm-sched-actions">'+actions+'</div></article>';
+}
+function sectionHTML(days,full=false){
+  const m=scheduleModel(dateBerlin(days)),title=days===0?'Уборки сегодня':'Уборки завтра';
+  return '<div data-zm-schedule-day="'+days+'"><div class="zm-sched-heading"><h2 style="margin:0">'+title+'</h2>'+badge(count(m))+'</div><p class="smalltext" style="margin:6px 0">'+fmtDate(m.day)+' · незавершённые задания и предложения</p>'+
+    '<div class="zm-sched-list">'+(m.rows.length?m.rows.map(t=>cardHTML(t,m)).join(''):'<p class="smalltext">Нет записей на этот день. Это не подтверждает, что квартиры свободны.</p>')+'</div>'+
+    (full?'<h3 style="margin:12px 0 5px">Заезды</h3>'+(m.arrivals.length?m.arrivals.map(r=>'<div class="zm-sched-meta">🏠 '+esc(ap(r.apt).name)+' · '+timeLabel(timeOf(r.key,'arrival'))+(r.uncertain?' · проверить бронь':'')+'</div>').join(''):'<p class="smalltext">Нет записей о заездах на этот день.</p>')+'<p class="zm-sched-state">'+esc(scheduleStatus(m))+'</p>':'')+'</div>';
+}
+function createScheduleCard(){
+  const node=document.createElement('section');node.className='panel zm-cleaning-first';node.id='zmScheduleCard';
+  node.innerHTML=sectionHTML(0)+'<div class="zm-sched-days"><button type="button" class="btn secondary small" data-schedule-action="tomorrow">Завтра '+count(scheduleModel(dateBerlin(1)))+'</button><button type="button" class="btn light small" data-schedule-action="all">Все уборки</button><button type="button" class="btn light small" data-schedule-action="defaults">Время по умолчанию</button></div><div class="zm-sched-state">'+esc(scheduleStatus(scheduleModel(dateBerlin(0))))+'</div>';
+  return node;
+}
+window.zmScheduleCard=createScheduleCard;
+stayTomorrowPage=function(){
+  $('view').innerHTML='<div class="heading"><h1>График на завтра</h1><button class="btn secondary small" data-schedule-action="all" type="button">Сегодня</button></div><div class="panel" id="zmTomorrowSchedule">'+sectionHTML(1,true)+'</div><p class="smalltext">Не назначайте уборку по ручным блокировкам. Пока предложения Smoobu требуют подтверждения, а уведомления не отправляются.</p>';
+};
+const baseAdminCleanings=adminCleanings;
+adminCleanings=function(){baseAdminCleanings();const view=$('view');const block=document.createElement('div');block.className='panel';block.id='zmTodaySchedule';block.innerHTML=sectionHTML(0,true)+'<div class="zm-sched-days"><button class="btn secondary small" type="button" data-schedule-action="tomorrow">Завтра '+count(scheduleModel(dateBerlin(1)))+'</button><button class="btn light small" type="button" data-schedule-action="defaults">Время по умолчанию</button></div>';view.prepend(block);};
+function findTask(key){for(const offset of [0,1]){const result=scheduleModel(dateBerlin(offset)),task=result.rows.find(t=>t.key===key);if(task)return {task,result};}return null;}
+function persistState(before){try{localStorage.setItem(KEY,JSON.stringify(state));return true;}catch{state=JSON.parse(before);alert('Не удалось сохранить данные на устройстве');return false;}}
+function confirmTask(t){
+  if(!admin()||t.b||t.source!=='cloud')return;
+  const fresh=findTask(t.key);if(!fresh||fresh.task.b||!fresh.result.feed.loaded||fresh.result.feed.error)return alert('Данные изменились. Обновите бронирования.');
+  const item=fresh.task;
+  if(state.bookings.some(b=>b.zmSmoobuId===item.id||(b.a===item.apt&&b.checkout===item.departure&&stayBookingActive(b))))return alert('Задание уже есть для этой квартиры и даты.');
+  if(!confirm('Подтвердить уборку '+ap(item.apt).name+' '+fmtDate(item.departure)+'? Проверьте, что это реальное бронирование, а не блокировка. Запасы не будут списаны сейчас.'))return;
+  const before=JSON.stringify(state),id='smoobu_'+item.id;
+  state.bookings.unshift({id,a:item.apt,checkin:item.arrival,checkout:item.departure,reference:'Smoobu #'+item.id,done:false,zmSmoobuId:item.id});
+  if(persistState(before))render();
+}
+function editTimes(task){
+  const next=task.next,dt=timeOf(task.key,'departure');
+  modal('Время · '+ap(task.apt).name,'<form id="zmTimesForm">'+field('Выезд '+fmtDate(task.departure),'<input id="zmDeparture" required type="time" value="'+esc(dt.value)+'">')+
+    (next?field('Следующий заезд '+fmtDate(next.arrival),'<input id="zmArrival" required type="time" value="'+esc(timeOf(next.key,'arrival').value)+'">'):'<p class="smalltext">Следующий заезд пока не найден.</p>')+
+    '<p class="smalltext">Изменения влияют на приоритет уборки, но не изменяют бронирование в Smoobu. Пока хранятся на этом устройстве.</p><button class="btn" style="width:100%">Сохранить</button></form>');
+  $('zmTimesForm').addEventListener('submit',e=>{
+    e.preventDefault();if(!admin())return;const dep=$('zmDeparture').value,arr=$('zmArrival')?.value;
+    if(!validTime(dep)||(next&&!validTime(arr)))return alert('Введите время.');
+    const before=JSON.stringify(state);state.zmScheduleTimes??={};state.zmScheduleTimes[task.key]={...state.zmScheduleTimes[task.key],departure:dep};
+    if(next)state.zmScheduleTimes[next.key]={...state.zmScheduleTimes[next.key],arrival:arr};
+    if(persistState(before)){closeM();render();}
+  });
+}
+function editDefaults(){
+ const d=settings();modal('Время по умолчанию','<form id="zmDefaultTimesForm">'+field('Стандартный выезд','<input required type="time" id="zmDefaultDeparture" value="'+d.departure+'">')+field('Стандартный заезд','<input required type="time" id="zmDefaultArrival" value="'+d.arrival+'">')+field('Желаемая длительность уборки, мин','<input type="number" min="15" max="600" step="5" required id="zmDefaultDuration" value="'+d.duration+'">')+'<p class="smalltext">Начальные значения 11:00, 15:00 и 120 минут — предварительные; уточните ваши фактические правила.</p><button class="btn" style="width:100%">Сохранить</button></form>');
+ $('zmDefaultTimesForm').addEventListener('submit',e=>{e.preventDefault();const departure=$('zmDefaultDeparture').value,arrival=$('zmDefaultArrival').value,duration=Number($('zmDefaultDuration').value);if(!admin()||!validTime(departure)||!validTime(arrival)||!Number.isInteger(duration)||duration<15||duration>600)return;const before=JSON.stringify(state);state.zmScheduleDefaults={departure,arrival,duration};if(persistState(before)){closeM();render();}});
+}
+document.addEventListener('click',e=>{
+ const slot=e.target.closest?.('[data-smoobu-time]');
+ if(slot&&admin()){
+   const context=cloudRows(),r=context.rows.find(r=>r.id===slot.dataset.smoobuTime);
+   if(!r||r.excluded)return alert('У этой записи нет активного заезда.');
+   const arrival=timeOf(r.key,'arrival'),departure=timeOf(r.key,'departure');
+   modal('Время брони · '+ap(r.apt).name,'<form id="zmBookingTimes">'+field('Заезд '+fmtDate(r.arrival),'<input type="time" required id="zmBookingArrival" value="'+arrival.value+'">')+field('Выезд '+fmtDate(r.departure),'<input type="time" required id="zmBookingDeparture" value="'+departure.value+'">')+'<p class="smalltext">Время влияет на график и приоритет, но не изменяет запись в Smoobu.</p><button class="btn" style="width:100%">Сохранить</button></form>');
+   $('zmBookingTimes').addEventListener('submit',ev=>{
+     ev.preventDefault();const a=$('zmBookingArrival').value,d=$('zmBookingDeparture').value;if(!admin()||!validTime(a)||!validTime(d))return;
+     const before=JSON.stringify(state);state.zmScheduleTimes??={};state.zmScheduleTimes[r.key]={arrival:a,departure:d};if(persistState(before)){closeM();render();}
+   });
+   return;
+ }
+ const b=e.target.closest?.('[data-schedule-action]');if(!b||!admin()||document.body.classList.contains('zm-screen-edit'))return;const action=b.dataset.scheduleAction;
+ if(action==='tomorrow')return nav('tomorrow');if(action==='all')return nav('cleanings');if(action==='defaults')return editDefaults();
+ const found=findTask(b.dataset.task);if(!found)return alert('Задание обновилось. Откройте график снова.');
+ const t=found.task;
+ if(action==='times')return editTimes(t);
+ if(action==='confirm')return confirmTask(t);
+ if(!t.b||!t.review.ok)return alert(t.review.why||'Задание недоступно');
+ if(action==='start'){const before=JSON.stringify(state);const r=state.cleaningRecords[t.b.id]||={usage:{}};r.status='in_progress';r.started=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());if(!persistState(before))return;render();return;}
+ if(action==='open'){switchMode('cleaner');enterCleaning(t.b.id);}
+});
+const oldEnter=enterCleaning,oldFinish=finishCleanerBooking,oldComplete=completeClean;
+function allowed(b){if(!b||b.done)return true;const check=linkedStatus(b);if(!check.ok){alert(check.why);return false;}return true;}
+enterCleaning=function(id){if(allowed(state.bookings.find(b=>b.id===id)))return oldEnter(id);};
+finishCleanerBooking=function(id){if(allowed(state.bookings.find(b=>b.id===id)))return oldFinish(id);};
+completeClean=function(a,id){if(!id||allowed(state.bookings.find(b=>b.id===id)))return oldComplete(a,id);};
+window.zmScheduleChanged=function(){
+ if(!admin()||$('modal').open||document.body.classList.contains('zm-screen-edit'))return;
+ if(['dashboard','tomorrow','cleanings','bookings'].includes(page))render();
+};
+const newRender=render;
+render=function(){newRender();if(!admin())return;decorateAll();const m=scheduleModel(dateBerlin(0));for(const n of $('view').querySelectorAll('.kpi'))if(n.querySelector('.label')?.textContent.includes('Ожидают уборки')){n.querySelector('.value').textContent=count(m);n.querySelector('.label').textContent='Уборки сегодня';}};
+if(admin())render();
+})();
+
+/* Optional shared snapshot sync for two authorised administrators.
+   Explicit first migration; compare-and-swap and no silent conflict overwrite.
+   No authentication tokens, layout preferences or IndexedDB blobs are uploaded. */
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const active=()=>!document.body.classList.contains('zm-locked')&&!cleanerMode;
+const META='zentrum_shared_sync_v1';
+let meta=null,busy=false,note='Локальные данные',conflict=false;
+try{const m=JSON.parse(localStorage.getItem(META)||'null');if(m?.enabled===true&&Number.isSafeInteger(m.version)&&m.version>0&&/^[a-f0-9]{64}$/.test(m.hash))meta=m;}catch{}
+function capture(){return JSON.parse(JSON.stringify({format:'zentrum-shared-v1',state,warehouse:ss3}));}
+function plain(x){return x!==null&&typeof x==='object'&&!Array.isArray(x);}
+function idOK(x){return typeof x==='string'&&/^[A-Za-z0-9_а-яА-ЯёЁ-]{1,120}$/.test(x);}
+function validate(p){
+ const a=p?.state,w=p?.warehouse;
+ if(p?.format!=='zentrum-shared-v1'||!plain(a)||!plain(w)||!Array.isArray(a.apartments)||!Array.isArray(a.products)||!Array.isArray(a.bookings)||!Array.isArray(a.activity)||!plain(a.stock)||!plain(a.rules)||!Array.isArray(w.items)||!Array.isArray(w.moves))throw Error('Некорректная структура общей базы.');
+ if(!a.apartments.some(x=>x?.id==='a1')||!a.apartments.some(x=>x?.id==='a2'))throw Error('В общей базе отсутствуют обе основные квартиры.');
+ const rows=[...a.apartments,...a.products,...a.bookings,...w.items];
+ if(rows.some(x=>!plain(x)||!idOK(x.id)))throw Error('Найдены некорректные идентификаторы; нужна проверка данных.');
+ if([...a.apartments,...a.products].some(x=>x.emoji!==undefined&&(typeof x.emoji!=='string'||/[<>"'&]/.test(x.emoji))))throw Error('Проверьте значки в каталоге.');
+ for(const item of [...w.items,...w.moves]){
+  if(item.photo&&!(typeof item.photo==='string'&&/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=\r\n]+$/.test(item.photo)))throw Error('Обнаружено несовместимое фото на складе.');
+ }
+ const encoded=JSON.stringify(p);
+ if(new TextEncoder().encode(encoded).length>4800000)throw Error('Данные слишком объёмные для безопасной синхронизации одним снимком. Сделайте резервную копию.');
+ return p;
+}
+function canonical(x){if(Array.isArray(x))return '['+x.map(canonical).join(',')+']';if(x!==null&&typeof x==='object')return '{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+canonical(x[k])).join(',')+'}';return JSON.stringify(x);}
+async function digest(str){const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str));return Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');}
+const hash=x=>digest(canonical(x));
+function setNote(message,isConflict=false){note=message;conflict=isConflict;const button=$('zmCloudSyncOpen');if(button){button.textContent=conflict?'⚠ Общая база':meta?'☁ Общая база':'☁ Общая база';button.title=note;}const text=$('zmSharedStatus');if(text)text.textContent=note;const indicator=$('zmSharedIndicator');if(indicator){indicator.textContent=meta?note:'Локальные данные';indicator.style.color=conflict?'#ad2934':meta&&note.startsWith('✓')?'#208767':'#666f82';}}
+function storeMeta(v,h){const m={enabled:true,version:v,hash:h};localStorage.setItem(META,JSON.stringify(m));meta=m;}
+function saveRemoteSnapshot(p,name){download(name,JSON.stringify(p,null,2),'application/json');}
+function compatibleVersion(v){return Number.isSafeInteger(v)&&v>=0;}
+async function getShared(known=-1){const data=await window.zmSharedRpc('get',{p_known_version:known});if(!data||!compatibleVersion(data.version))throw Error('Сервер вернул непонятную версию.');return data;}
+async function putShared(version,p){const data=await window.zmSharedRpc('put',{p_expected_version:version,p_payload:validate(p)});if(data?.conflict)return null;if(!data?.ok||!compatibleVersion(data.version)||data.version!==version+1)throw Error('Сервер не подтвердил сохранение.');return data.version;}
+function install(p,version,fp){
+ validate(p);
+ const before={state:localStorage.getItem(KEY),warehouse:localStorage.getItem(SS3_KEY),meta:localStorage.getItem(META)};
+ try{
+  localStorage.setItem(KEY,JSON.stringify(p.state));localStorage.setItem(SS3_KEY,JSON.stringify(p.warehouse));storeMeta(version,fp);
+ }catch(err){
+  try{for(const [key,value] of [[KEY,before.state],[SS3_KEY,before.warehouse],[META,before.meta]]){if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value);}}catch{}
+  throw Error('Не удалось разместить общую копию на устройстве. Проверьте память; сохраните резервную копию.');
+ }
+ state=p.state;ss3=p.warehouse;
+}
+function safeAuto(){return active()&&!$('modal').open&&!document.body.classList.contains('zm-screen-edit')&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||'');}
+async function autoSync(){
+ if(busy||!meta||!safeAuto())return;busy=true;
+ const start=meta;
+ try{
+  const p=validate(capture()),fp=await hash(p),dirty=fp!==start.hash;
+  const remote=await getShared(start.version);
+  if(!safeAuto()||meta!==start)return;
+  if(remote.version<start.version){setNote('Версия общей базы изменилась. Автоматическая синхронизация остановлена; нужна проверка.',true);return;}
+  if(remote.version!==start.version&&dirty){setNote('Есть изменения на двух устройствах. Ни одна копия не перезаписана. Откройте «Общая база».',true);return;}
+  if(await hash(capture())!==fp||!safeAuto()||meta!==start)return;
+  if(remote.version===start.version){
+   if(dirty){const version=await putShared(start.version,p);if(version===null){setNote('Конфликт версий — сохранены обе копии. Откройте «Общая база».',true);return;}storeMeta(version,fp);}
+   setNote('✓ Общие данные · версия '+meta.version);return;
+  }
+  if(!remote.payload)throw Error('Общая копия отсутствует.');
+  const next=validate(remote.payload),nextHash=await hash(next);
+  if(!safeAuto()||meta!==start||await hash(capture())!==fp)return;
+  install(next,remote.version,nextHash);setNote('✓ Общие данные · версия '+meta.version);render();
+ }catch(e){setNote('Не удалось синхронизировать: '+String(e.message||'ошибка сети')+'. Локальные данные сохранены.',conflict);}
+ finally{busy=false;}
+}
+async function requireCurrentBackup(){
+ const p=capture(),fp=await digest(JSON.stringify({state:p.state,warehouse:p.warehouse}));
+ if(window.zmBackupFingerprint!==fp){alert('Сначала скачайте полную резервную копию текущих данных этой кнопкой.');return false;}
+ return confirm('Файл резервной копии скачан и находится в загрузках?');
+}
+function modalOpen(){return $('modal').open&&Boolean($('zmSharedStatus'));}
+function modalContent(){
+ const modal=$('modal');$('modalTitle').textContent='Общая база · два администратора';
+ $('modalBody').innerHTML='<p class="smalltext">Общие остатки обеих квартир и общего склада, нормы, записи об уборках и время. Фото и видео из отдельного хранилища пока остаются на устройстве; расположение кнопок — личное.</p>'+
+ '<div class="notice" role="status" id="zmSharedStatus"></div>'+
+ '<div class="stack"><button type="button" class="btn" id="zmBackupButton" onclick="zmFullBackup()">⬇ Полная резервная копия этого устройства</button><p class="smalltext" id="zmBackupStatus">Сохраните её до первого подключения или выбора версии.</p>'+
+ '<button class="btn secondary" type="button" id="zmSharedCheck">Проверить общую базу</button>'+
+ '<div id="zmSharedChoices"></div></div>';
+ if(!modal.open)modal.showModal();
+ $('zmSharedCheck').onclick=refreshChoices;
+ setNote(meta?note:'Локальные данные. Выполните SQL подключения в Supabase, затем проверьте общую базу.',conflict);
+ refreshChoices();
+}
+function createBtn(text,fn){const b=document.createElement('button');b.type='button';b.className='btn secondary';b.textContent=text;b.style.width='100%';b.style.marginTop='8px';b.onclick=fn;return b;}
+async function refreshChoices(){
+ if(busy||!active()||!modalOpen())return;busy=true;
+ const section=$('zmSharedChoices');section.replaceChildren();
+ try{
+  const r=await getShared(-1);if(!modalOpen()||!active())return;
+  if(r.version===0){setNote('Общая база пуста. Опубликуйте остатки с телефона, на котором они проверены.');section.append(createBtn('Опубликовать данные этого устройства',()=>initialise(0)));}
+  else{
+   const p=document.createElement('p');p.className='smalltext';p.textContent='Общая версия: '+r.version+' · '+(r.updated_at?new Date(r.updated_at).toLocaleString('ru-RU',{timeZone:'Europe/Berlin'}):'');section.append(p);
+   section.append(createBtn('⬇ Скачать общие данные',()=>{if(r.payload)saveRemoteSnapshot(r.payload,'Zentrum-common-v'+r.version+'.json');}));
+   if(!meta||conflict||meta.version!==r.version){section.append(createBtn('Принять общие данные на этом устройстве',()=>initialise(r.version)));}
+   else section.append(createBtn('Синхронизировать сейчас',()=>{closeM();void autoSync();}));
+   if(meta)section.append(createBtn('Приостановить синхронизацию на этом устройстве',()=>{if(confirm('Приостановить? Данные останутся на этом устройстве.')){localStorage.removeItem(META);meta=null;setNote('Синхронизация приостановлена.');closeM();}}));
+   if(conflict)setNote('Две версии отличаются. Скачайте обе копии для проверки. Общие данные не перезаписаны.',true);
+   else if(meta)setNote('✓ Общая база подключена · локальная версия '+meta.version);
+   else setNote('Общие данные уже существуют. Сначала сохраните резервную копию этого устройства, затем подключитесь.');
+  }
+ }catch(e){setNote(String(e.message||'Ошибка подключения'));}finally{busy=false;}
+}
+async function initialise(expected){
+ if(busy||!active()||!modalOpen())return;busy=true;
+ try{
+  if(!await requireCurrentBackup())return;
+  const p=validate(capture()),current=await hash(p),r=await getShared(-1);
+  if(!modalOpen()||!active())return;
+  if(r.version!==expected){setNote('Общая версия изменилась. Нажмите «Проверить общую базу» ещё раз.',true);return;}
+  if(await hash(capture())!==current)throw Error('Локальные данные изменились. Сделайте новую резервную копию.');
+  if(expected===0){
+   if(!confirm('Опубликовать остатки именно этого устройства как общую версию? Убедитесь, что все количества проверены.'))return;
+   const version=await putShared(0,p);if(version===null)throw Error('Другая учётная запись уже создала общий склад. Проверьте версию.');storeMeta(version,current);
+  }else{
+   if(!r.payload)throw Error('Общая копия отсутствует');
+   if(!confirm('Загрузить общую версию вместо нынешней локальной? Локальная резервная копия должна быть сохранена. Фото и видео на устройстве не удаляются.'))return;
+   const next=validate(r.payload),fp=await hash(next);
+   if(await hash(capture())!==current)throw Error('Локальные данные изменились. Сделайте новую резервную копию.');
+   if(!active()||!modalOpen())return;install(next,r.version,fp);
+  }
+  setNote('✓ Общие данные · версия '+meta.version);closeM();render();alert('Общая база подключена. Фото и видео из отдельного хранилища ещё не синхронизируются.');
+ }catch(e){setNote(String(e.message||'Ошибка подключения')+'. Данные не перезаписываются автоматически.');}
+ finally{busy=false;}
+}
+$('zmCloudSyncOpen').addEventListener('click',()=>{if(active()&&!busy)modalContent();});
+if(meta)setNote('Общая база · проверка соединения…');else setNote('Локальные данные');
+window.zmSharedOnLogin=()=>setTimeout(()=>void autoSync(),0);
+setInterval(()=>void autoSync(),20000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)void autoSync();});
+})();
+
 </script>
 </body></html>
